@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Iansui&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap");
 
 :root {
-  font-family: 'Iansui', '芫荽', sans-serif;
+  font-family: "Noto Sans TC", sans-serif;
 }
 
 * {
@@ -1686,7 +1686,7 @@ input {
 body,
 button,
 input {
-  font-family: "Noto Serif TC", "Songti TC", "Georgia", "Times New Roman", serif;
+  font-family: "Noto Sans TC", sans-serif;
 }
 
 .field-notebook-trigger {
@@ -2946,7 +2946,7 @@ input {
 }
 
 .mission-file-card.locked .mission-file-seal::after {
-  content: "🔒";
+  content: "";
   position: absolute;
   right: -8px;
   top: -10px;
@@ -3099,10 +3099,7 @@ input {
   text-shadow:
     0 1px 0 rgba(255,255,255,0.32),
     0 3px 12px rgba(0,0,0,0.10);
-  font-family:
-    "Cormorant Garamond",
-    "Noto Serif TC",
-    serif;
+  font-family: "Cormorant Garamond", serif;
   z-index: 3;
 }
 
@@ -4115,10 +4112,10 @@ select {
 
 
 /* ================================================================
-   0916 Mobile Final Fix — Iansui + Hero title + Notebook pagination
+   0916 Mobile Layout Fix — Hero title + Notebook pagination
    ================================================================ */
 
-/* 手機與桌機統一使用 Iansui；覆蓋前面 Notebook 的 serif 指定 */
+/* 舊版字體覆蓋：目前統一使用 Noto Sans TC */
 html,
 body,
 #root,
@@ -4128,7 +4125,7 @@ button,
 input,
 textarea,
 select {
-  font-family: "Iansui", "芫荽", sans-serif !important;
+  font-family: "Noto Sans TC", sans-serif !important;
 }
 
 @media (max-width: 768px) {
@@ -4144,7 +4141,7 @@ select {
 
   /* 手機 Notebook 只顯示真正內容頁，空白頁由 JSX 過濾 */
   .field-notebook-left-page .field-book-page {
-    font-family: "Iansui", "芫荽", sans-serif !important;
+    font-family: "Noto Sans TC", sans-serif !important;
   }
 }
 
@@ -4597,3 +4594,1305 @@ select {
     padding: 30px 20px;
   }
 }
+
+/* ================================================================
+   1123 Stage 2 Stability Guard
+   僅保護 Prelude / Final Completion 的版面，不覆蓋既有 UI。
+   ================================================================ */
+.prelude-upload-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.final-completion-screen {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding:
+    calc(22px + env(safe-area-inset-top))
+    calc(22px + env(safe-area-inset-right))
+    calc(22px + env(safe-area-inset-bottom))
+    calc(22px + env(safe-area-inset-left));
+}
+
+.final-completion-card {
+  flex: 0 0 auto;
+  max-height: none;
+}
+
+@media (max-width: 640px) {
+  .final-completion-screen {
+    align-items: flex-start;
+    padding-top: calc(20px + env(safe-area-inset-top));
+  }
+
+  .final-completion-card {
+    width: 100%;
+    margin: auto 0;
+  }
+
+  .prelude-block,
+  .prelude-upload-zone,
+  .prelude-photo-card {
+    min-width: 0;
+  }
+
+  .prelude-photo-meta {
+    align-items: flex-start;
+  }
+}
+
+
+/* ================================================================
+   1128 Notebook Polish — buttons, spacing, blank notes page
+   保留原本米色紙張與深綠視覺，只強化層級與操作按鈕
+   ================================================================ */
+.field-notebook-book {
+  position: relative !important;
+}
+
+.field-notebook-close {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(18, 53, 47, 0.18) !important;
+  background: rgba(247, 225, 169, 0.94) !important;
+  color: #12352f !important;
+  font-size: 25px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  box-shadow: 0 8px 20px rgba(44, 31, 13, 0.16) !important;
+  cursor: pointer !important;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease !important;
+  backdrop-filter: blur(8px);
+}
+
+.field-notebook-close:hover {
+  transform: translateY(-2px) rotate(4deg) !important;
+  background: #f0c968 !important;
+  box-shadow: 0 11px 24px rgba(44, 31, 13, 0.22) !important;
+}
+
+.field-book-controls {
+  position: absolute !important;
+  left: 28px !important;
+  right: 28px !important;
+  bottom: 22px !important;
+  z-index: 20 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  pointer-events: none !important;
+}
+
+.field-book-nav {
+  pointer-events: auto !important;
+  min-width: 112px !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(18, 53, 47, 0.15) !important;
+  background: #163f36 !important;
+  color: #f8e9bd !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.09em !important;
+  box-shadow: 0 8px 18px rgba(18, 53, 47, 0.18) !important;
+  cursor: pointer !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+
+.field-book-nav:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  background: #0f332c !important;
+  box-shadow: 0 11px 22px rgba(18, 53, 47, 0.24) !important;
+}
+
+.field-book-nav:active:not(:disabled) {
+  transform: translateY(0) !important;
+}
+
+.field-book-nav:disabled {
+  background: rgba(18, 53, 47, 0.07) !important;
+  color: rgba(18, 53, 47, 0.42) !important;
+  border: 1px dashed rgba(18, 53, 47, 0.20) !important;
+  box-shadow: none !important;
+  cursor: default !important;
+}
+
+.field-book-record-page {
+  padding-bottom: 92px !important;
+}
+
+.field-book-record-card {
+  border-radius: 20px !important;
+  padding: 20px 20px !important;
+  background: linear-gradient(145deg, rgba(255, 251, 238, 0.72), rgba(244, 232, 197, 0.56)) !important;
+  border: 1px solid rgba(18, 53, 47, 0.13) !important;
+  box-shadow: 0 12px 26px rgba(44, 31, 13, 0.10) !important;
+}
+
+.field-book-record-metrics {
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+  background: rgba(18, 53, 47, 0.055) !important;
+  border: 1px solid rgba(18, 53, 47, 0.055) !important;
+}
+
+.field-book-notes-page {
+  padding-bottom: 90px !important;
+}
+
+.field-book-notes-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  min-height: 430px;
+  padding: 18px 26px 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+.field-book-notes-kicker {
+  color: #8c692f;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+}
+
+.field-book-notes-content h3 {
+  margin: 9px 0 5px;
+  color: #12352f;
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.field-book-notes-content p {
+  margin: 0 0 28px;
+  color: #597067;
+  font-size: 14px;
+}
+
+.field-book-note-lines {
+  display: grid;
+  gap: 27px;
+  margin-top: 8px;
+}
+
+.field-book-note-lines span {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(18, 53, 47, 0.18), rgba(18, 53, 47, 0.07));
+}
+
+.field-book-note-stamp {
+  position: absolute;
+  right: 28px;
+  bottom: 88px;
+  padding: 8px 11px 6px;
+  border: 2px solid rgba(132, 97, 44, 0.26);
+  border-radius: 7px;
+  color: rgba(132, 97, 44, 0.34);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  transform: rotate(-5deg);
+}
+
+@media (max-width: 768px) {
+  .field-notebook-close {
+    top: 10px !important;
+    right: 10px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    font-size: 23px !important;
+  }
+
+  .field-book-controls {
+    left: 52px !important;
+    right: 16px !important;
+    bottom: 14px !important;
+  }
+
+  .field-book-nav {
+    min-width: 92px !important;
+    padding: 9px 13px !important;
+    font-size: 11px !important;
+  }
+
+  .field-book-record-page {
+    padding-bottom: 82px !important;
+  }
+
+  .field-book-record-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .field-book-notes-content {
+    padding: 8px 10px 72px !important;
+    min-height: 420px;
+  }
+}
+
+
+/* ================================================================
+   2026 PREMIUM MOBILE UI PASS
+   - Clear chapter hierarchy and readable task blocks
+   - Restrained custom line icons; remove decorative puzzle doodle
+   - Noto Sans TC for Chinese + Cormorant Garamond for English labels
+   ================================================================ */
+
+:root {
+  --tp-ink: #f4f0e6;
+  --tp-muted: rgba(233, 244, 237, 0.78);
+  --tp-gold: #e8c77a;
+  --tp-gold-soft: rgba(232, 199, 122, 0.22);
+  --tp-green: #0b302b;
+}
+
+html,
+body,
+#root,
+.main-container,
+.main-container *,
+button,
+input,
+textarea,
+select {
+  font-family: "Noto Sans TC", sans-serif !important;
+}
+
+h1,
+h2,
+h3,
+.hero-title,
+.puzzle-title,
+.mission-file-title,
+.final-completion-card h1,
+.field-book-page h1,
+.field-book-page h2,
+.field-book-page h3 {
+  font-family: "Noto Sans TC", sans-serif !important;
+}
+
+/* 關卡頁：先顯示關卡編號，再顯示真正標題 */
+.card.mission-style-card .puzzle-heading {
+  position: relative;
+  z-index: 2;
+  margin: 48px 0 20px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid rgba(191, 255, 234, 0.18);
+}
+
+.puzzle-chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--tp-gold);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.puzzle-chapter-rule {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tp-gold));
+}
+
+.puzzle-chapter-en {
+  margin-left: auto;
+  color: rgba(159, 231, 213, 0.64);
+  font-family: "Cormorant Garamond", serif !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.card.mission-style-card .puzzle-heading .puzzle-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #f2d68f;
+  font-family: "Noto Sans TC", sans-serif !important;
+  font-size: clamp(27px, 4.2vw, 36px) !important;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0.035em;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.card.mission-style-card .puzzle-heading .puzzle-title span {
+  display: block;
+}
+
+/* 任務卡：以小標、標題、段落分層，不再用大型裝飾圖搶焦點 */
+.card.mission-style-card .physical-task-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 8px;
+  padding: 22px 23px 24px;
+  overflow: hidden;
+  border: 1px solid rgba(190, 229, 214, 0.17);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)),
+    rgba(9, 42, 37, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 14px 34px rgba(0, 0, 0, 0.10);
+  text-align: left;
+}
+
+.physical-task-heading {
+  margin-bottom: 16px;
+}
+
+.physical-task-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: rgba(232, 199, 122, 0.72);
+  font-family: "Cormorant Garamond", serif !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.physical-task-heading h2 {
+  margin: 0;
+  color: #f1d48b;
+  font-family: "Noto Sans TC", sans-serif !important;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.physical-task-heading-line {
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin-top: 13px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e8c77a, rgba(232, 199, 122, 0.08));
+}
+
+.physical-task-copy {
+  max-width: 100%;
+  color: rgba(246, 248, 241, 0.91);
+  font-family: "Noto Sans TC", sans-serif !important;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.92;
+  letter-spacing: 0.025em;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.physical-task-copy p {
+  margin: 0 0 13px;
+  white-space: pre-line;
+}
+
+.physical-task-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.physical-task-copy p.is-lead {
+  padding-left: 13px;
+  border-left: 2px solid rgba(232, 199, 122, 0.82);
+  color: #f3d994;
+  font-weight: 600;
+}
+
+/* 一致的細線圖示，不使用 emoji 圖案 */
+.case-file-icon-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #173b32;
+}
+
+.case-file-icon-art svg,
+.diary-icon-btn svg,
+.status-bar svg,
+.field-notebook-close svg,
+.field-book-nav svg,
+.mission-file-footer svg,
+.mission-status-check svg,
+.final-completion-mark svg,
+.modal-heading svg,
+.read-only-message svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.card.mission-style-card .status-bar {
+  gap: 13px;
+  padding: 8px 13px;
+  color: rgba(241, 247, 240, 0.88);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.card.mission-style-card .timer-display,
+.card.mission-style-card .online-display {
+  gap: 7px;
+}
+
+.card.mission-style-card .status-bar svg {
+  color: var(--tp-gold);
+  opacity: 0.92;
+}
+
+.diary-icon-btn {
+  color: #e8c77a !important;
+  border: 1px solid rgba(232, 199, 122, 0.36) !important;
+  background: rgba(8, 42, 37, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18) !important;
+}
+
+.mission-file-seal {
+  border: 1px solid rgba(255, 243, 199, 0.30) !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg, rgba(232, 199, 122, 0.95), rgba(197, 145, 62, 0.90)) !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.mission-file-card.locked .mission-file-seal {
+  color: rgba(232, 224, 197, 0.72) !important;
+  background: rgba(255, 255, 255, 0.075) !important;
+}
+
+.mission-file-card.locked .mission-file-seal::after {
+  content: "" !important;
+  position: absolute;
+  right: -7px;
+  top: -8px;
+  width: 12px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: #102d28;
+  font-size: 0 !important;
+  box-shadow: none !important;
+}
+
+.mission-file-card.locked .mission-file-seal::before {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -14px;
+  width: 6px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.mission-status-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #f0d58a;
+}
+
+.mission-status-empty {
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.mission-file-footer svg {
+  color: #e8c77a;
+  transition: transform 180ms ease;
+}
+
+.mission-file-card:hover .mission-file-footer svg {
+  transform: translateX(3px);
+}
+
+.read-only-message {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start !important;
+  gap: 10px;
+  text-align: left !important;
+}
+
+.read-only-message svg {
+  margin-top: 2px;
+  color: #f0d58a;
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal-heading svg {
+  color: #9b783c;
+}
+
+.final-completion-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-completion-mark svg {
+  color: #f1d48b;
+}
+
+/* 按鈕與輸入框維持原配色，細節更一致 */
+.card.mission-style-card .input-area {
+  gap: 13px;
+}
+
+.card.mission-style-card input {
+  min-height: 58px;
+  border-radius: 15px;
+  font-family: "Noto Sans TC", sans-serif !important;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+.card.mission-style-card .glow-btn,
+.card.mission-style-card .back-page-btn {
+  min-height: 54px;
+  font-family: "Noto Sans TC", sans-serif !important;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .card.mission-style-card {
+    padding: 20px 16px 18px !important;
+    border-radius: 23px !important;
+  }
+
+  .card.mission-style-card .puzzle-heading {
+    margin: 18px 0 16px;
+    padding-bottom: 15px;
+  }
+
+  .puzzle-chapter-label {
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .puzzle-chapter-en {
+    font-size: 13px;
+  }
+
+  .card.mission-style-card .puzzle-heading .puzzle-title {
+    gap: 0;
+    font-size: clamp(25px, 6.2vw, 30px) !important;
+    line-height: 1.42;
+    letter-spacing: 0.025em;
+  }
+
+  .card.mission-style-card .physical-task-panel {
+    margin-top: 4px;
+    padding: 19px 17px 20px;
+    border-radius: 20px;
+  }
+
+  .physical-task-heading {
+    margin-bottom: 13px;
+  }
+
+  .physical-task-heading h2 {
+    font-size: 18px;
+  }
+
+  .physical-task-copy {
+    font-size: 15.5px;
+    line-height: 1.9;
+    letter-spacing: 0.015em;
+  }
+
+  .physical-task-copy p {
+    margin-bottom: 11px;
+  }
+
+  .card.mission-style-card .status-bar {
+    margin-bottom: 10px;
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+
+  .card.mission-style-card .input-area {
+    margin-top: 16px;
+    gap: 11px;
+  }
+
+  .card.mission-style-card input {
+    min-height: 54px;
+    padding: 13px 15px;
+    font-size: 16px;
+  }
+
+  .card.mission-style-card .glow-btn,
+  .card.mission-style-card .back-page-btn {
+    min-height: 52px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .card.mission-style-card .puzzle-heading .puzzle-title {
+    font-size: 24px !important;
+  }
+
+  .physical-task-copy {
+    font-size: 15px;
+  }
+
+  .physical-task-panel {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+}
+
+
+/* ================================================================
+   ROAD SAFETY CHALLENGE — FINAL TYPE + MOBILE READABILITY PASS
+   One Chinese typeface: Noto Sans TC. One English display typeface: Cormorant Garamond.
+   ================================================================ */
+
+:root,
+html,
+body,
+#root,
+body *,
+button,
+input,
+textarea,
+select {
+  font-family: "Noto Sans TC", sans-serif !important;
+}
+
+/* English labels only use the single English display family. */
+.hero-kicker,
+.puzzle-chapter-en,
+.physical-task-kicker,
+.field-book-notes-kicker,
+.field-book-record-kicker,
+.field-book-record-level,
+.field-book-record-status,
+.field-book-note-stamp,
+.prelude-kicker,
+.prelude-block-head > span,
+.prelude-block-head > strong,
+.final-completion-kicker,
+.mission-file-code,
+.mission-kicker {
+  font-family: "Cormorant Garamond", serif !important;
+}
+
+/* Headings stay in the same Chinese family; hierarchy comes from weight and size. */
+.hero-title,
+.puzzle-title,
+.prelude-title,
+.field-book-page h1,
+.field-book-page h2,
+.field-book-page h3,
+.field-book-record-title,
+.mission-file-title,
+.final-completion-card h1 {
+  font-family: "Noto Sans TC", sans-serif !important;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+/* Notebook: level, title and record status occupy separate rows on narrow screens. */
+.field-book-chapter-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0 18px !important;
+  color: #12352f;
+  font-size: clamp(19px, 5vw, 24px) !important;
+  font-weight: 800;
+  line-height: 1.35 !important;
+  letter-spacing: 0.015em;
+}
+
+.field-book-chapter-title span,
+.field-book-toc-title span,
+.field-book-record-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.field-book-toc-title {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.38;
+  font-weight: 700;
+}
+
+.field-book-record-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.field-book-record-heading-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.field-book-record-kicker {
+  margin-bottom: 3px;
+  color: #84612c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.field-book-record-level {
+  margin-bottom: 4px;
+  color: #98743b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.field-book-record-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0 !important;
+  color: #12352f;
+  font-size: clamp(16px, 4.2vw, 19px) !important;
+  font-weight: 800;
+  line-height: 1.42 !important;
+  letter-spacing: 0.01em;
+}
+
+.field-book-record-status {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(18, 53, 47, 0.13);
+  color: #12352f;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.field-book-record-card > p {
+  margin-top: 13px !important;
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+  color: #36564d !important;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.field-book-record-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+
+/* Cover copy: make the story invitation read like the beginning of a mission. */
+.hero-kicker {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.hero-title {
+  max-width: 13em;
+  font-size: clamp(30px, 5vw, 54px) !important;
+  font-weight: 800;
+  line-height: 1.28 !important;
+  letter-spacing: 0.015em !important;
+  text-wrap: balance;
+}
+
+.hero-letter-text {
+  max-width: 620px;
+  min-height: 230px;
+  white-space: pre-line;
+  line-height: 2 !important;
+  letter-spacing: 0.015em;
+  text-wrap: pretty;
+}
+
+.hero-start-btn {
+  letter-spacing: 0.08em;
+}
+
+/* Task copy: paragraphs have a clear rhythm and no arbitrary one-character line breaks. */
+.physical-task-copy {
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.physical-task-copy p {
+  margin-bottom: 15px;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+.physical-task-copy p.is-lead {
+  text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    max-width: 100%;
+    font-size: clamp(25px, 7.2vw, 34px) !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    text-wrap: balance;
+  }
+
+  .hero-letter-text {
+    min-height: 0 !important;
+    margin-bottom: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+  }
+
+  .field-book-chapter-title {
+    font-size: clamp(18px, 4.9vw, 22px) !important;
+    line-height: 1.4 !important;
+  }
+
+  .field-book-record-heading {
+    gap: 8px;
+  }
+
+  .field-book-record-title {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+  }
+
+  .field-book-record-card {
+    padding: 15px !important;
+  }
+
+  .field-book-record-metrics {
+    gap: 7px 9px !important;
+    padding: 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  .field-book-toc-title {
+    font-size: 13px;
+  }
+
+  .physical-task-copy {
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .field-book-record-status {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .field-book-record-title {
+    font-size: 15px !important;
+  }
+
+  .field-book-record-metrics {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* Result-page headings: use the same authored line breaks as the Notebook. */
+.result-level-title,
+.result-concept-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  color: #173f36;
+  text-wrap: balance;
+}
+
+.result-level-label,
+.result-concept-title > span:first-child {
+  color: #92703b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.result-level-lines,
+.result-concept-title-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.result-level-lines > span,
+.result-concept-title-lines > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.result-concept-title {
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Avoid short orphan lines in long Chinese copy and headings across the app. */
+.hero-title,
+.prelude-title,
+.level-select-title,
+.mission-file-title,
+.puzzle-title,
+.field-book-page h1,
+.field-book-page h2,
+.field-book-page h3,
+.final-completion-card h1,
+.physical-task-heading h2 {
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.typewriter-text,
+.transition-text,
+.hint-text,
+.error-text,
+.prelude-subtitle,
+.final-completion-message,
+.mission-file-theme,
+.field-book-record-card > p {
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 390px) {
+  .result-level-lines,
+  .result-concept-title-lines {
+    font-size: 12px;
+  }
+}
+
+
+/* Notebook learning records: readable educational sections */
+.field-book-learning-notes {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(23, 61, 53, 0.18);
+  color: #294d43;
+}
+.field-book-learning-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.field-book-learning-label span {
+  color: #8a672f;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.field-book-learning-label strong {
+  color: #25483e;
+  font-size: 13px;
+  font-weight: 800;
+}
+.field-book-learning-section {
+  margin: 0 0 13px;
+  padding-left: 11px;
+  border-left: 2px solid rgba(191, 145, 66, 0.62);
+}
+.field-book-learning-section:last-child {
+  margin-bottom: 0;
+}
+.field-book-learning-section h4 {
+  margin: 0 0 5px;
+  color: #173d35;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+.field-book-learning-section p {
+  margin: 0;
+  color: #36564d;
+  font-size: 14px;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+  .field-book-learning-notes { margin-top: 14px; padding-top: 11px; }
+  .field-book-learning-label { margin-bottom: 10px; }
+  .field-book-learning-section { margin-bottom: 12px; padding-left: 9px; }
+  .field-book-learning-section h4 { font-size: 13px; }
+  .field-book-learning-section p { font-size: 13px; line-height: 1.72; }
+}
+
+/* Longer learning notes remain readable on desktop as well as mobile. */
+.field-book-record-page {
+  max-height: min(76vh, 760px);
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(94, 75, 42, 0.42) transparent;
+}
+
+/* ================================================================
+   PRELUDE + COVER + NOTEBOOK REFINEMENT
+   保留既有配色與元件，只調整操作順序、標題斷行及按鈕回饋。
+   ================================================================ */
+
+/* Prelude title: keep the full title on one line and scale it to fit. */
+.prelude-title {
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(20px, 5.4vw, 30px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-wrap: nowrap;
+}
+
+.prelude-subtitle {
+  max-width: 780px;
+  margin-bottom: 24px;
+  line-height: 1.8;
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Upload first, then preview, then confirm the observation. */
+.prelude-upload-zone {
+  margin-top: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.prelude-upload-zone strong {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.prelude-upload-button {
+  min-height: 60px;
+  padding: 12px 18px;
+  border-width: 1.5px;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255,255,255,0.12);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, filter 160ms ease;
+}
+
+.prelude-photo-card {
+  margin-top: 12px;
+}
+
+.prelude-choice-placeholder {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(159, 231, 213, 0.22);
+  border-radius: 15px;
+  color: rgba(237, 255, 248, 0.9);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.prelude-choice-placeholder input[type="checkbox"] {
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+  margin: 0;
+  accent-color: #e5bd65;
+  cursor: pointer;
+}
+
+.prelude-choice-placeholder span {
+  display: block;
+  min-width: 0;
+}
+
+.prelude-choice-placeholder.is-checked {
+  border-color: rgba(240, 213, 138, 0.72);
+  background: rgba(240, 213, 138, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(240, 213, 138, 0.12);
+}
+
+/* Table of contents: larger, balanced titles; one line when there is room. */
+.field-book-toc-title {
+  display: block !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 17px !important;
+  line-height: 1.48 !important;
+  font-weight: 800 !important;
+  text-align: left;
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.field-book-toc-title span {
+  display: inline;
+  white-space: normal;
+}
+
+/* Slightly reduce the cover headline while keeping its visual hierarchy. */
+.hero-title {
+  font-size: clamp(28px, 4.6vw, 48px) !important;
+  line-height: 1.25 !important;
+}
+
+/* Visible press feedback for the main actions and photo selection. */
+.glow-btn,
+.prelude-upload-button,
+.hero-start-btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease,
+    background 160ms ease, border-color 160ms ease;
+}
+
+.glow-btn:active,
+.prelude-upload-button:active,
+.hero-start-btn:active {
+  transform: translateY(1px) scale(0.985);
+  filter: brightness(1.16) saturate(1.08);
+  box-shadow: inset 0 3px 10px rgba(20, 25, 18, 0.22), 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.glow-btn:focus-visible,
+.prelude-upload-button:focus-within,
+.prelude-choice-placeholder:focus-within {
+  outline: 3px solid rgba(240, 213, 138, 0.78);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .prelude-screen {
+    padding: 18px 12px 30px;
+  }
+
+  .prelude-panel {
+    padding: 22px 15px 26px;
+  }
+
+  .prelude-title {
+    font-size: clamp(19px, 5.4vw, 27px) !important;
+    line-height: 1.3 !important;
+  }
+
+  .prelude-subtitle {
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .prelude-upload-zone {
+    padding: 14px;
+  }
+
+  .prelude-upload-button {
+    min-height: 62px;
+    font-size: 16px;
+  }
+
+  .prelude-choice-placeholder {
+    min-height: 56px;
+    padding: 13px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .field-book-toc-title {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  .hero-title {
+    font-size: clamp(24px, 5.8vw, 31px) !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .prelude-title {
+    font-size: 19px !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .field-book-toc-title {
+    font-size: 15px !important;
+  }
+}
+.prelude-choice-placeholder { cursor: pointer; }

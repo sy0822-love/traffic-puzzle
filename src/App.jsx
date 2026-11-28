@@ -211,41 +211,112 @@ const TEST_ACCESS_CODES = new Set([
   "Z3T7H5M1", "W6P2K9R4", "D1V8N3Q7", "J7M4C9X2", "G2Y6T8P5"
 ]);
 
-const LETTER_CONTENT = `在台灣的行人，最常遇到的 3 種危險狀況：
+const LETTER_CONTENT = `親愛的小郵差調查員：
 
-1. 通行空間被占用，行人被迫走到車道上與車爭道。
+郵差老張在送信途中遇到了危險，卻還不清楚問題究竟藏在哪一段街道。
 
-2. 通行空間設計不良，缺乏連續、寬敞且安全的人行空間可供通行。
+現在，請你接下這份調查任務，依序打開三份任務檔案：先觀察身邊的步行環境，再破解安全過馬路的密碼，最後找出能讓道路更安全的設計。
 
-3. 駕駛人缺乏停讓行人、行人優先通行的意識。`;
+仔細觀察、蒐集線索、解開謎題，幫大家找出更安全的通行方式。準備好開始調查了嗎？`;
 
 const DEMO_MODE = true;
 const DEMO_END_LEVEL = 3;
 const TIMING_RULE_VERSION = "v2-prelude-three-level-flow";
 
-// ===== 前導任務版型 =====
-// 此階段只建立 UI / 流程 Block，不放正式題目內容。
-// 後續只要修改 PRELUDE_BLOCKS 內的文字與選項資料即可，不需要重做版型。
+// ===== 前導任務正式內容 =====
+const PRELUDE_TITLE = "找到那個讓郵差受傷的街道";
+const PRELUDE_DESCRIPTION =
+  "先觀察下方的街道元素，再找找周遭是否有相似的情況。觀察時請留在人行道等安全位置，留意周圍交通與是否有車輛接近；不要走進車道，也不要為了拍照靠近車輛。";
+const PRELUDE_COMPLETE_MESSAGE =
+  "謝謝你紀錄了街道上的這些照片，可以打開第一關的謎題包正式開始解謎了！";
+
 const PRELUDE_BLOCKS = [
-  { id: "prelude-01", label: "OBSERVATION 01", title: "", description: "" },
-  { id: "prelude-02", label: "OBSERVATION 02", title: "", description: "" },
-  { id: "prelude-03", label: "OBSERVATION 03", title: "", description: "" }
+  {
+    id: "prelude-01",
+    label: "OBSERVATION 01",
+    title: "放在路邊的三角錐",
+    description: "看看三角錐有沒有擋住行人走路的空間。"
+  },
+  {
+    id: "prelude-02",
+    label: "OBSERVATION 02",
+    title: "停在車格外的汽機車們",
+    description: "觀察停在車格外的車輛，是否讓行人不好通過。"
+  },
+  {
+    id: "prelude-03",
+    label: "OBSERVATION 03",
+    title: "插在柏油路上的燈桿、電線桿、號誌桿或變電箱",
+    description: "留意這些設施會不會占用人行空間，讓行人需要繞路。"
+  }
 ];
 
-// 正式內容尚未全部提供前，保留開發測試答案，避免 UI Block 做完後無法測完整流程。
-// 之後填入正式題目時，直接替換 CHAPTERS 內的 answer / acceptedAnswers 即可。
-const BLOCK_TEST_ANSWERS = {
-  1: ["test1"],
-  2: ["test2"],
-  3: ["crosswalk"]
+// 成果頁使用的精簡知識摘要；Notebook 則使用下方較完整、適合國小學童閱讀的教學紀錄。
+const DEMO_KNOWLEDGE_POINTS = {
+  1: "安全的人行道應連續、平坦、暢通，並保留足夠通行空間；障礙物可能迫使行人繞行，甚至靠近車道。",
+  2: "過馬路前依序做到停、看、聽、想，確認號誌與車輛狀況；開始通過後，也要持續觀察周圍交通。",
+  3: "道路設計能透過清楚的人行空間與安全穿越設施減少用路風險；縮短穿越距離，也能減少行人在車道中的暴露時間。"
 };
 
-const DEMO_WRONG_HINT = "別灰心～再根據劇情卡找到更細的脈絡吧？";
-
-const DEMO_KNOWLEDGE_POINTS = {
-  1: "此關學習重點待正式內容確認後補入。",
-  2: "此關學習重點待正式內容確認後補入。",
-  3: "此關學習重點待正式內容確認後補入。"
+const NOTEBOOK_LEARNING_RECORDS = {
+  1: [
+    {
+      title: "人行道是行人的通行空間",
+      text: "人行道是專門提供行人行走的空間，讓行人不必和汽機車共用車道。它不只是路邊的一條鋪面，更重要的是要讓人能從出發地一路安全、連續地走到目的地。"
+    },
+    {
+      title: "安全的人行道需要哪些條件？",
+      text: "安全的人行道應該連續、平坦、暢通，並保留足夠的寬度。小朋友、長者、輪椅使用者，以及推嬰兒車的人，都需要有足夠空間順利通過。因此，設計人行道時，不能只看有沒有鋪設，也要看實際上好不好走。"
+    },
+    {
+      title: "障礙物為什麼會造成危險？",
+      text: "三角錐、停在車格外的汽機車，以及燈桿、電線桿、號誌桿或變電箱，如果占用人行道，就可能讓通行空間變窄或中斷。行人因此需要繞路，甚至被迫走到車道上，增加與車輛接近的風險。"
+    },
+    {
+      title: "遇到障礙物時怎麼做？",
+      text: "不要突然走進車道，也不要只顧著繞過障礙物。先停在安全的位置，觀察前後來車與周遭環境，確認有安全空間再通過；如果沒有安全的通行方式，就請老師或大人協助。"
+    }
+  ],
+  2: [
+    {
+      title: "停｜先在安全的位置停下",
+      text: "走到路口時，先在安全的位置停下，不要急著跨出路緣，也不要站在大型車旁或容易被遮住的位置。停下來，才能有時間觀察路口狀況。"
+    },
+    {
+      title: "看｜確認各方向的車輛",
+      text: "過馬路前要左右查看，除了直行車，也要留意正在轉彎的汽車、機車和其他可能接近的車輛。也要注意視線死角，確認駕駛看得到自己，並且車輛確實減速或停讓。看到綠燈或斑馬線，不代表可以完全不看車。"
+    },
+    {
+      title: "聽｜留意看不到的車聲",
+      text: "仔細聽引擎聲、喇叭聲或其他車輛接近的聲音，可以幫助我們察覺視線外的車輛。不過，沒有聽到車聲不代表一定安全，聽覺只能補充觀察，不能取代左右查看。"
+    },
+    {
+      title: "想｜確認現在適不適合通過",
+      text: "把看到的號誌、車輛動向和自己的行走路線一起想一遍：車輛是否停讓？有沒有轉彎車？從起點到對面是否有安全的通行空間？確認安全後再開始通過。"
+    },
+    {
+      title: "通過時仍要保持注意",
+      text: "開始過馬路後，仍要持續注意周圍車輛，不奔跑、不嬉鬧，也不要低頭看手機。『停、看、聽、想』不是只做一次就結束，而是幫助我們在通過路口前做出安全判斷。"
+    }
+  ],
+  3: [
+    {
+      title: "道路設計也能保護行人",
+      text: "安全的道路不只是讓車子順利通過，也要讓行人有清楚、連續的通行空間。不同的道路設施有不同用途，例如幫助行人更容易被看見、提醒車輛注意行人、降低車速，或提供更安全的等候與穿越空間。"
+    },
+    {
+      title: "六種道路設計，各自解決不同問題",
+      text: "謎題卡介紹的六種設計，並不是單純用來裝飾道路；每一種設施都在改善某種用路情況。觀察道路設施時，可以想一想：它主要保護誰？提醒了哪一種用路人？又減少了什麼危險？實際設施名稱與個別功能，請搭配謎題卡上的說明一起記住。"
+    },
+    {
+      title: "人行道為什麼這麼重要？",
+      text: "人行道能把行人和車輛的通行空間分開，減少行人直接暴露在車流中的機會。好的設計需要讓人行道保持連續、平坦、暢通，並且在路口順利銜接穿越道。如果人行道中斷、太窄或被物品占用，行人就可能被迫走到車道上。"
+    },
+    {
+      title: "縮短斑馬線，能帶來什麼幫助？",
+      text: "行人穿越道路的距離越長，通常就需要在車道中停留越久。透過適當的道路設計縮短穿越距離，可以減少行人暴露在車流中的時間，也讓過馬路更容易掌握。不過，無論斑馬線長短，過馬路前都要先觀察車輛並確認安全。"
+    }
+  ]
 };
 
 // 三個正式關卡各自獨立成一張 Mission File。
@@ -254,7 +325,7 @@ const CASE_FILES = [
     id: "CASE-01",
     code: "FILE 01",
     title: "安全的步行空間藏著一段密語",
-    subtitle: "正式內容待補。",
+    subtitle: "認識安全、連續又暢通的步行空間與繞越障礙物的方法。",
     icon: "walk",
     theme: "green",
     levels: [1]
@@ -263,7 +334,7 @@ const CASE_FILES = [
     id: "CASE-02",
     code: "FILE 02",
     title: "過馬路前四步驟藏了什麼密碼",
-    subtitle: "正式內容待補。",
+    subtitle: "從停、看、聽、想四個步驟學會安全過馬路。",
     icon: "crosswalk",
     theme: "red",
     levels: [2]
@@ -272,7 +343,7 @@ const CASE_FILES = [
     id: "CASE-03",
     code: "FILE 03",
     title: "6個神奇的設計讓馬路變安全",
-    subtitle: "正式內容待補。",
+    subtitle: "認識能讓道路更安全的設施，以及縮短行人穿越距離的方法。",
     icon: "car",
     theme: "yellow",
     levels: [3]
@@ -282,33 +353,76 @@ const CASE_FILES = [
 const CHAPTERS = {
   1: {
     title: "第一關｜安全的步行空間藏著一段密語",
+    chapterLabel: "第一關",
+    displayTitle: ["安全的步行空間", "藏著一段密語"],
     content: ``,
     taskTitle: "任務問題",
-    taskContent: `此區塊內容待補。`,
-    answer: BLOCK_TEST_ANSWERS[1][0],
-    acceptedAnswers: BLOCK_TEST_ANSWERS[1],
+    taskContent: `請先閱讀信件，找出「繞越障礙物的方法」。
+
+接著，把這個方法用在謎題卡的第一個步驟，再依照卡片上的其他步驟解題。
+
+完成所有步驟後，你就能找出這段密語！`,
+    answer: "紅停綠行",
+    acceptedAnswers: ["紅停綠行", "號誌"],
+    wrongHint: "錯了喔，再確認一次繞越障礙物會看到的文字有沒有對，拼圖拼湊的方式和組字上是不是有跟著謎題卡的步驟和提示呢？",
+    hints: [
+      "在信件上有塗上綠色螢光痕跡的字，就是解題關鍵喔！",
+      "繞越障礙物要往後看來車，車上寫了什麼字呢？",
+      "郵差老張似乎想要把安全的步行空間蓋出來，要蓋出好的步行空間，就應該『去除障礙物』的不合格的人行空間，只留下合格的。",
+      "合格的人行道留下來，疊在謎題卡上，似乎能組成一段文字呢？"
+    ],
     concept: DEMO_KNOWLEDGE_POINTS[1],
-    nextMsg: "第一關完成！下一個任務已解鎖。"
+    nextMsg: `恭喜答對了！可以打開下一關謎題包了！這關的答案就是「紅停綠行」，而紅停綠行能聯想到的就是路口最常見的「號誌」！
+
+在這關中，我們也學到了馬路上應該要有安全、連續又暢通的人行道，並且如果遇到了障礙物需要走到車道上，一定要先探頭確認後方來往車輛再繞越喔！`
   },
   2: {
     title: "第二關｜過馬路前四步驟藏了什麼密碼",
+    chapterLabel: "第二關",
+    displayTitle: ["過馬路前四步驟", "藏了什麼密碼"],
     content: ``,
     taskTitle: "任務問題",
-    taskContent: `此區塊內容待補。`,
-    answer: BLOCK_TEST_ANSWERS[2][0],
-    acceptedAnswers: BLOCK_TEST_ANSWERS[2],
+    taskContent: `先閱讀信件，找出郵差老張提到的四個步驟。
+
+拿出四張步驟小卡，一起討論每個步驟的意思，再翻到背面解開謎題，找出各自的數字（門牌號）。
+
+最後，依照順序把數字串起來，組成 8 位數答案！`,
+    answer: "20190925",
+    acceptedAnswers: ["20190925", "二零一九零九二五"],
+    wrongHint: "STEP2中的每個數字空格，只能放一個個位數字喔！",
+    hints: [
+      "停的提示：卡片教了，有遮蔽的地方會讓你被擋住，導致車子可能疏忽你，比較危險喔！",
+      "看的提示：仔細觀察紅綠燈讓哪些車子可以走，哪些會是停的，並且從卡片教的去推想郵差前進的方向需要注意的哪些車輛行進路線！",
+      "想的提示：請從小綠人的『動作』去推測卡片的順序，不是從數字喔！"
+    ],
     concept: DEMO_KNOWLEDGE_POINTS[2],
-    nextMsg: "第二關完成！最後一個正式任務已解鎖。"
+    nextMsg: `恭喜答對了！答案就是「20190925」，可以打開下一關了！
+
+這關很不容易呢，我們從郵差信件裡險象環生的經驗中得到了「停」和「看」的線索，再根據卡片教的，就順利得到2和19，學到了過馬路前，停等的位置很重要，也要注意看左右可能來車的方向；再從「想」的關卡中觀察小綠人號誌照「動作」順序排好，得到了25，學到了過馬路要把前面的「動作」再想過一遍，最後串出了數字串「20190925」，就是答案！`
   },
   3: {
     title: "第三關｜6個神奇的設計讓馬路變安全",
+    chapterLabel: "第三關",
+    displayTitle: ["6個神奇的設計", "讓馬路變安全"],
     content: ``,
     taskTitle: "任務問題",
-    taskContent: `此區塊內容待補。`,
+    taskContent: `斑馬線好長一條，馬路可以怎麼變安全？
+
+閱讀信件並找出線索，再拿出謎題卡，認識能讓道路更安全的設施。
+
+依照卡片提示完成連線與操作，最後找出一組英文單字作為答案！`,
     answer: "crosswalk",
-    acceptedAnswers: ["crosswalk", "CROSSWALK"],
+    acceptedAnswers: ["crosswalk"],
+    wrongHint: "再確認一次有沒有拼錯喔，而且整個單字中間沒有空格喔！",
+    hints: [
+      "連連看連出來的東西有『順序』喔！順序就是謎題卡上每個道路設施的數字順序，排好順序後再試著唸唸看吧！",
+      "連連看得出的『訊息』好像要我們把整張謎題紙做些改變呢，到底怎麼能讓謎題紙上的斑馬線看起來變短呢？",
+      "斑馬線變短了，單字好像也跟斑馬線有關呢！"
+    ],
     concept: DEMO_KNOWLEDGE_POINTS[3],
-    nextMsg: "第三關完成！"
+    nextMsg: `恭喜答對了！答案就是 CROSSWALK！也就是行人穿越道、斑馬線的英文單字！把人行道生出來，人們就不用走在危險的車道上，也能讓斑馬線變短，讓行人在斑馬線上走的時間變短，減少被車撞到的風險！
+
+而透過了解謎題卡上這些能讓街道更加安全的設施，連出相對應的名稱，得到了注音字串給的要把謎題卡折兩邊的指示，變出了人行道，最後成功解開了單字謎底！`
   }
 };
 
@@ -318,30 +432,30 @@ const LEVEL_FILES = [
     requiredLevel: null,
     code: "FILE 01",
     label: "第一關",
-    icon: "🚶",
+    icon: "walk",
     title: "安全的步行空間藏著一段密語",
-    theme: "正式內容待補",
-    desc: "正式內容待補。"
+    theme: "安全步行空間",
+    desc: "找出安全步行空間的線索，解開第一段密語。"
   },
   {
     id: 2,
     requiredLevel: 1,
     code: "FILE 02",
     label: "第二關",
-    icon: "🚦",
+    icon: "signal",
     title: "過馬路前四步驟藏了什麼密碼",
-    theme: "正式內容待補",
-    desc: "正式內容待補。"
+    theme: "停・看・聽・想",
+    desc: "從四個過馬路步驟中解出 8 位數密碼。"
   },
   {
     id: 3,
     requiredLevel: 2,
     code: "FILE 03",
     label: "第三關",
-    icon: "🏙️",
+    icon: "street",
     title: "6個神奇的設計讓馬路變安全",
-    theme: "正式內容待補",
-    desc: "正式內容待補。"
+    theme: "安全道路設計",
+    desc: "認識六種道路安全設計，解出最後的英文單字。"
   }
 ];
 
@@ -372,242 +486,70 @@ const NOTEBOOK_PAGES = [
 
 const MOBILE_NOTEBOOK_PAGES = NOTEBOOK_PAGES.filter((page) => page.type !== "blank");
 
+const NOTEBOOK_TITLE_LINES = {
+  "安全的步行空間藏著一段密語": ["安全的步行空間", "藏著一段密語"],
+  "過馬路前四步驟藏了什麼密碼": ["過馬路前四步驟", "藏了什麼密碼"],
+  "6個神奇的設計讓馬路變安全": ["6個神奇的設計", "讓馬路變安全"]
+};
+
 const NOTEBOOK_LEVEL_NOTES = {
   1: {
-    title: "第一關｜安全的步行空間藏著一段密語",
-    content: "此關學習紀錄文字待正式內容確認後補入。"
+    chapterLabel: "第一關",
+    titleLines: NOTEBOOK_TITLE_LINES["安全的步行空間藏著一段密語"],
+    content: NOTEBOOK_LEARNING_RECORDS[1]
   },
   2: {
-    title: "第二關｜過馬路前四步驟藏了什麼密碼",
-    content: "此關學習紀錄文字待正式內容確認後補入。"
+    chapterLabel: "第二關",
+    titleLines: NOTEBOOK_TITLE_LINES["過馬路前四步驟藏了什麼密碼"],
+    content: NOTEBOOK_LEARNING_RECORDS[2]
   },
   3: {
-    title: "第三關｜6個神奇的設計讓馬路變安全",
-    content: "此關學習紀錄文字待正式內容確認後補入。"
+    chapterLabel: "第三關",
+    titleLines: NOTEBOOK_TITLE_LINES["6個神奇的設計讓馬路變安全"],
+    content: NOTEBOOK_LEARNING_RECORDS[3]
   }
 };
 
-function CaseFileIcon({ type }) {
-  if (type === "walk") {
-
-  return (
-      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="21" cy="8" r="4" stroke="currentColor" strokeWidth="2" />
-        <path d="M21 13V24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M13 18L21 15L29 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M20 24L14 36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M22 24L30 36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M7 36H35" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
-      </svg>
-    );
-  }
-
-  if (type === "crosswalk") {
-    return (
-      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 34H34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M13 30L17 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M21 30V18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M29 30L25 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="21" cy="9" r="3.5" stroke="currentColor" strokeWidth="2" />
-        <path d="M15 16H27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M10 24H32" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M10 25L13 17C13.6 15.2 15.2 14 17.1 14H24.9C26.8 14 28.4 15.2 29 17L32 25" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M9 25H33V32H9V25Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="15" cy="32" r="3" stroke="currentColor" strokeWidth="2" />
-      <circle cx="27" cy="32" r="3" stroke="currentColor" strokeWidth="2" />
-      <path d="M15 20H27" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
-      <path d="M7 13L12 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
-      <path d="M35 13L30 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
-    </svg>
-  );
-}
-
-
-
-function TrafficPromptIllustration({ level }) {
-  const commonStyle = {
-    width: "clamp(76px, 12vw, 104px)",
-    height: "clamp(76px, 12vw, 104px)",
-    opacity: 0.82,
-    filter: "drop-shadow(0 10px 20px rgba(0,0,0,0.22))"
+function UiIcon({ name, size = 20, strokeWidth = 1.8 }) {
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": true,
+    focusable: false
   };
 
-  const shell = (children) => (
-    <svg
-      viewBox="0 0 160 160"
-      style={commonStyle}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <circle
-        cx="80"
-        cy="80"
-        r="62"
-        fill="rgba(8, 45, 40, 0.62)"
-        stroke="rgba(240, 213, 138, 0.52)"
-        strokeWidth="2"
-      />
-      <circle
-        cx="80"
-        cy="80"
-        r="51"
-        fill="none"
-        stroke="rgba(159, 231, 213, 0.16)"
-        strokeWidth="1.5"
-        strokeDasharray="3 8"
-      />
-      {children}
-    </svg>
-  );
+  const paths = {
+    notebook: <><path d="M6 4.5h11.5A2.5 2.5 0 0 1 20 7v13H8a3 3 0 0 1-3-3V6.5A2 2 0 0 1 7 4.5Z"/><path d="M8 4.5v15.5M10.5 9h6M10.5 12.5h6"/><path d="M5 8H3.8M5 12H3.8M5 16H3.8"/></>,
+    close: <><path d="m6 6 12 12M18 6 6 18"/></>,
+    clock: <><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2"/><path d="M9 2.8h6"/></>,
+    users: <><circle cx="9" cy="8" r="3"/><path d="M3.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.2 4.3"/></>,
+    lock: <><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></>,
+    id: <><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16a3 3 0 0 1 5 0M14 10h4M14 14h4"/></>,
+    alert: <><path d="M12 3.5 21 19H3L12 3.5Z"/><path d="M12 9v4.5M12 17h.01"/></>,
+    check: <><path d="m5 12.5 4.2 4.2L19 7"/></>,
+    checkCircle: <><circle cx="12" cy="12" r="9"/><path d="m7.5 12.2 3 3L17 8.8"/></>,
+    arrowRight: <><path d="M4 12h15M13 6l6 6-6 6"/></>,
+    arrowLeft: <><path d="M20 12H5M11 6l-6 6 6 6"/></>,
+    walk: <><circle cx="13.5" cy="5" r="2"/><path d="m12.5 8-2.2 4.2 3.2 2.1 1.2 5.2M10.3 12.2l-4 2.8M13.5 14.3l4.2-1.1 2 2.3M14.7 19.5l-3.1 2"/><path d="M3 21h18" opacity=".45"/></>,
+    signal: <><rect x="8" y="2.8" width="8" height="18.4" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/><path d="M12 21v2"/></>,
+    street: <><path d="M3 21 8 3M21 21 16 3M12 4v3M12 10v3M12 16v3"/><path d="M5.5 12h13" opacity=".45"/></>
+  };
 
-  // 1-1｜線索觀察：放大鏡＋折線路徑
-  if (level === 1) {
-    return shell(
-      <>
-        <path
-          d="M43 96C52 88 55 72 68 68C80 64 88 75 96 70C104 65 105 53 116 48"
-          fill="none"
-          stroke="#9fe7d5"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="46" cy="96" r="5" fill="#f0d58a" />
-        <circle cx="116" cy="48" r="5" fill="#f0d58a" />
-        <circle
-          cx="82"
-          cy="77"
-          r="24"
-          fill="rgba(255,255,255,0.03)"
-          stroke="#f0d58a"
-          strokeWidth="6"
-        />
-        <path
-          d="M99 95L119 115"
-          stroke="#f0d58a"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-        <path
-          d="M72 77H92M82 67V87"
-          stroke="#9fe7d5"
-          strokeWidth="4"
-          strokeLinecap="round"
-          opacity="0.9"
-        />
-      </>
-    );
-  }
+  return <svg {...common}>{paths[name] || paths.check}</svg>;
+}
 
-  // 1-2｜線索解碼：信封＋鑰匙孔
-  if (level === 2) {
-    return shell(
-      <>
-        <rect
-          x="44"
-          y="51"
-          width="72"
-          height="58"
-          rx="12"
-          fill="rgba(255,255,255,0.035)"
-          stroke="#f0d58a"
-          strokeWidth="5"
-        />
-        <path
-          d="M49 58L80 82L111 58"
-          fill="none"
-          stroke="#9fe7d5"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M49 103L69 83M111 103L91 83"
-          fill="none"
-          stroke="#9fe7d5"
-          strokeWidth="4"
-          strokeLinecap="round"
-          opacity="0.82"
-        />
-        <circle cx="80" cy="88" r="9" fill="#f0d58a" />
-        <path
-          d="M80 95V105"
-          stroke="#173f36"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M102 43L111 34M112 47L124 43"
-          stroke="#f0d58a"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-      </>
-    );
-  }
-
-  // 1-3｜拼圖推理：拼圖塊＋隱藏線索
-  if (level === 3) {
-    return shell(
-      <>
-        <path
-          d="M53 54H72C72 44 79 38 87 38C96 38 103 45 103 54H111C117 54 122 59 122 65V79H113C104 79 98 86 98 94C98 103 105 110 113 110H122V116C122 122 117 127 111 127H91V118C91 109 84 103 76 103C67 103 60 110 60 118V127H53C47 127 42 122 42 116V96H51C60 96 66 89 66 81C66 72 59 65 51 65H42V65C42 59 47 54 53 54Z"
-          fill="rgba(255,255,255,0.035)"
-          stroke="#f0d58a"
-          strokeWidth="5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M77 71L84 78L96 64"
-          fill="none"
-          stroke="#9fe7d5"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="101" cy="101" r="4" fill="#9fe7d5" />
-        <circle cx="111" cy="91" r="3" fill="#f0d58a" />
-      </>
-    );
-  }
-
-  // 2-1｜路徑判讀：節點＋秘密路線
-  return shell(
-    <>
-      <path
-        d="M43 101C56 101 57 80 71 80C85 80 86 58 103 58C112 58 116 65 117 73"
-        fill="none"
-        stroke="#9fe7d5"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeDasharray="7 8"
-      />
-      <circle cx="43" cy="101" r="8" fill="#f0d58a" />
-      <circle cx="72" cy="80" r="8" fill="#173f36" stroke="#f0d58a" strokeWidth="4" />
-      <circle cx="103" cy="58" r="8" fill="#173f36" stroke="#f0d58a" strokeWidth="4" />
-      <path
-        d="M111 92L121 102L139 80"
-        fill="none"
-        stroke="#f0d58a"
-        strokeWidth="6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M48 45H69M48 54H61"
-        stroke="#9fe7d5"
-        strokeWidth="4"
-        strokeLinecap="round"
-        opacity="0.8"
-      />
-    </>
+function CaseFileIcon({ type }) {
+  const name = type === "walk" ? "walk" : type === "crosswalk" ? "signal" : "street";
+  return (
+    <span className="case-file-icon-art" aria-hidden="true">
+      <UiIcon name={name} size={38} strokeWidth={1.55} />
+    </span>
   );
 }
 
@@ -615,9 +557,11 @@ function App() {
   const [hasStartedGame, setHasStartedGame] = useState(false);
   const [showLevelSelect, setShowLevelSelect] = useState(false);
   const [showPrelude, setShowPrelude] = useState(false);
+  const [showPreludeComplete, setShowPreludeComplete] = useState(false);
   const [showFinalCompletion, setShowFinalCompletion] = useState(false);
   const [preludePhotos, setPreludePhotos] = useState({});
   const [preludePhotoNames, setPreludePhotoNames] = useState({});
+  const [preludeChecks, setPreludeChecks] = useState({});
   const [currentChapter, setCurrentChapter] = useState(1);
 
   const [displayedText, setDisplayedText] = useState("");
@@ -640,6 +584,7 @@ function App() {
   const [transitionMessage, setTransitionMessage] = useState("");
   const [isGameFinished, setIsGameFinished] = useState(false);
   const [finalRank, setFinalRank] = useState(null);
+  const [finalRankTotal, setFinalRankTotal] = useState(0);
   const [reportImageUrl, setReportImageUrl] = useState("");
 
   const [onlineCount, setOnlineCount] = useState(0);
@@ -784,6 +729,8 @@ function App() {
 
     setGameSessionId(newSessionId);
     setIsCompletedViewer(false);
+    setFinalRank(null);
+    setFinalRankTotal(0);
     setRecords([]);
     setUnlockedLevel(1);
     setCurrentChapter(1);
@@ -892,6 +839,8 @@ function App() {
     setUserCode("");
     setGameSessionId("");
     setIsCompletedViewer(false);
+    setFinalRank(null);
+    setFinalRankTotal(0);
     setLoginCodeInput("");
     setAuthError("");
     setShowDiaryDrawer(false);
@@ -1070,8 +1019,11 @@ function App() {
     (snapshot) => {
       const data = snapshot.val() || {};
 
+      // online_users 以 userCode 分組：同一位玩家開多個分頁／裝置仍只算 1 人。
+      // 只計算至少有一個有效 session 的登入帳號。
       const activeAccountCount = Object.values(data).filter((user) => {
-        return user?.sessions && Object.keys(user.sessions).length > 0;
+        const sessions = user?.sessions || {};
+        return Object.values(sessions).some((session) => session?.online === true);
       }).length;
 
       setOnlineCount(activeAccountCount);
@@ -1095,6 +1047,9 @@ function App() {
     const calculateFinalRank = async () => {
       if (!isGameFinished || !userCode) return;
 
+      setFinalRank(null);
+      setFinalRankTotal(0);
+
       try {
         const snapshot = await getDocs(collection(db, "learning_results"));
         const completedByUser = new Map();
@@ -1109,23 +1064,38 @@ function App() {
           const code = String(data.userCode || "").trim();
           if (!code) return;
 
+          const completedAt = data.completed_at
+            ? new Date(data.completed_at).getTime()
+            : Number(data.timestamp?.seconds || 0) * 1000;
           const current = completedByUser.get(code);
-          if (!current || totalSeconds < current.total_seconds) {
+          if (
+            !current ||
+            totalSeconds < current.total_seconds ||
+            (totalSeconds === current.total_seconds && completedAt < current.completed_at)
+          ) {
             completedByUser.set(code, {
               userCode: code,
-              total_seconds: totalSeconds
+              total_seconds: totalSeconds,
+              completed_at: completedAt
             });
           }
         });
 
         const ranking = Array.from(completedByUser.values()).sort(
-          (a, b) => a.total_seconds - b.total_seconds
+          (a, b) => a.total_seconds - b.total_seconds || a.completed_at - b.completed_at
         );
-        const index = ranking.findIndex((item) => item.userCode === userCode);
-        setFinalRank(index >= 0 ? index + 1 : null);
+        const currentPlayer = ranking.find((item) => item.userCode === userCode);
+        setFinalRankTotal(ranking.length);
+        // 同秒完成者並列名次，不因排序先後而被排到不同名次。
+        setFinalRank(
+          currentPlayer
+            ? ranking.filter((item) => item.total_seconds < currentPlayer.total_seconds).length + 1
+            : null
+        );
       } catch (error) {
-        console.error("計算同梯次名次失敗：", error);
+        console.error("計算完賽名次失敗：", error);
         setFinalRank(null);
+        setFinalRankTotal(0);
       }
     };
 
@@ -1183,8 +1153,14 @@ function App() {
   };
 
   const handleFinishPrelude = () => {
-    // 目前是 Block 建置階段，尚未加入正式題目與勾選驗證。
-    // 後續內容確定後，再在這裡加入「完成指定條件才可進入」的檢查。
+    // 前導關不計時、不算正式關卡，也不影響答題正確率。
+    // 目前勾選與照片皆為非強制，學生可以直接完成前導。
+    setShowPreludeComplete(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleEnterMissionsAfterPrelude = () => {
+    setShowPreludeComplete(false);
     setShowPrelude(false);
     setShowLevelSelect(true);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -1357,6 +1333,8 @@ function App() {
           session_id: gameSessionId,
           game_completed: isFinalLevel,
           completed: isFinalLevel,
+          online_count_at_completion: isFinalLevel ? onlineCount : null,
+          online_count_captured_at: isFinalLevel ? new Date(now).toISOString() : null,
 
           timing_rule_version: TIMING_RULE_VERSION,
           run_started_at: new Date(runStartedAtMs).toISOString(),
@@ -1396,6 +1374,8 @@ function App() {
           session_id: gameSessionId,
           game_completed: isFinalLevel,
           completed: isFinalLevel,
+          online_count_at_completion: isFinalLevel ? onlineCount : null,
+          online_count_captured_at: isFinalLevel ? new Date(now).toISOString() : null,
 
           timing_rule_version: TIMING_RULE_VERSION,
           run_started_at: new Date(runStartedAtMs).toISOString(),
@@ -1524,6 +1504,9 @@ function App() {
     );
 
     const totalSeconds = Number(finalRecord?.total_seconds || totalElapsedTime || 0);
+    const onlineCountAtCompletion = Number(
+      finalRecord?.online_count_at_completion ?? onlineCount
+    );
     const wrongRecords = completedRecords.filter((record) => record.wrong);
 
     const levelRows = demoLevels.map((level) => {
@@ -1611,18 +1594,20 @@ function App() {
     roundRect(108, 108, 864, 1288, 32);
 
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 28px sans-serif";
+    ctx.font = "bold 28px 'Noto Sans TC', sans-serif";
     ctx.fillText("TRAFFIC PUZZLE CLEAR REPORT", 152, 176);
 
-    ctx.font = "bold 60px sans-serif";
+    ctx.font = "bold 60px 'Noto Sans TC', sans-serif";
     ctx.fillText("闖關結果紀錄表", 152, 258);
 
     ctx.fillStyle = "#52655d";
-    ctx.font = "24px sans-serif";
+    ctx.font = "24px 'Noto Sans TC', sans-serif";
     ctx.fillText(`${userName || userCode || "玩家"} 的交通安全學習成果`, 152, 304);
+    ctx.font = "20px 'Noto Sans TC', sans-serif";
+    ctx.fillText(`完成當下在線：${onlineCountAtCompletion} 人｜完賽玩家：${finalRankTotal} 人`, 152, 338);
 
     const stats = [
-      ["同梯次名次", finalRank ? `第 ${finalRank} 名` : "計算中"],
+      ["完賽名次", finalRank ? `第 ${finalRank} 名` : "計算中"],
       ["總遊玩時間", formatTime(totalSeconds)],
       ["答題正確率", accuracyText]
     ];
@@ -1632,22 +1617,22 @@ function App() {
       ctx.fillStyle = idx === 1 ? "#d7a246" : "#173f36";
       roundRect(statX, 354, 240, 118, 22);
       ctx.fillStyle = idx === 1 ? "#173f36" : "#f7e7bd";
-      ctx.font = "20px sans-serif";
+      ctx.font = "20px 'Noto Sans TC', sans-serif";
       ctx.fillText(label, statX + 26, 396);
-      ctx.font = "bold 38px sans-serif";
+      ctx.font = "bold 38px 'Noto Sans TC', sans-serif";
       ctx.fillText(value, statX + 26, 448);
       statX += 270;
     });
 
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 34px sans-serif";
+    ctx.font = "bold 34px 'Noto Sans TC', sans-serif";
     ctx.fillText("學習趨勢表", 152, 554);
 
     // Table header
     ctx.fillStyle = "#e8d6aa";
     roundRect(152, 584, 776, 58, 16);
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 22px sans-serif";
+    ctx.font = "bold 22px 'Noto Sans TC', sans-serif";
     ctx.fillText("關卡", 182, 622);
     ctx.fillText("時間", 508, 622);
     ctx.fillText("狀態", 690, 622);
@@ -1658,11 +1643,11 @@ function App() {
       roundRect(152, y, 776, 78, 16);
 
       ctx.fillStyle = "#173f36";
-      ctx.font = "bold 22px sans-serif";
+      ctx.font = "bold 22px 'Noto Sans TC', sans-serif";
       ctx.fillText(item.title, 182, y + 48);
 
       ctx.fillStyle = "#52655d";
-      ctx.font = "22px sans-serif";
+      ctx.font = "22px 'Noto Sans TC', sans-serif";
       ctx.fillText(item.completed ? formatTime(item.time) : "--", 508, y + 48);
       ctx.fillText(item.completed ? (item.wrong ? "曾答錯" : "首次答對") : "未完成", 690, y + 48);
 
@@ -1674,7 +1659,7 @@ function App() {
     });
 
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 34px sans-serif";
+    ctx.font = "bold 34px 'Noto Sans TC', sans-serif";
     ctx.fillText("知識點摘要", 152, 1080);
 
     let ky = 1130;
@@ -1693,7 +1678,7 @@ function App() {
       ctx.stroke();
 
       ctx.fillStyle = "#36564d";
-      ctx.font = "21px sans-serif";
+      ctx.font = "21px 'Noto Sans TC', sans-serif";
       wrapText(item.concept, 202, ky, 680, 30, 2);
       ky += 74;
     });
@@ -1701,7 +1686,7 @@ function App() {
     ctx.fillStyle = "#d7a246";
     roundRect(152, 1320, 776, 42, 21);
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 20px sans-serif";
+    ctx.font = "bold 20px 'Noto Sans TC', sans-serif";
     ctx.fillText("交通安全意識完成記錄", 410, 1348);
 
     const dataUrl = canvas.toDataURL("image/png");
@@ -1897,27 +1882,26 @@ function App() {
     if (page.type === "blank") {
       return (
         <div
-          className="field-book-page page-fade-slide"
+          className="field-book-page field-book-notes-page page-fade-slide"
           style={{
             ...basePageStyle,
             display: "flex",
-            alignItems: "center",
-            justifyContent: "center"
+            flexDirection: "column"
           }}
         >
           {paperTexture}
           {spiralBinding}
-          <div
-            style={{
-              position: "relative",
-              zIndex: 3,
-              width: "100%",
-              height: "100%",
-              borderRadius: "18px",
-              border: "1px dashed rgba(18,53,47,0.18)",
-              opacity: 0.45
-            }}
-          />
+          <div className="field-book-notes-content">
+            <div className="field-book-notes-kicker">FIELD NOTES</div>
+            <h3>任務筆記</h3>
+            <p>這一頁留給你的觀察與發現。</p>
+            <div className="field-book-note-lines" aria-hidden="true">
+              {Array.from({ length: 7 }).map((_, index) => (
+                <span key={index} />
+              ))}
+            </div>
+            <div className="field-book-note-stamp" aria-hidden="true">ROAD SAFETY</div>
+          </div>
         </div>
       );
     }
@@ -1987,7 +1971,7 @@ function App() {
                   }}
                 >
                   <span style={{ fontSize: "24px", letterSpacing: "0.08em" }}>{chapter.code}</span>
-                  <span style={{ textAlign: "left" }}>{chapter.title}</span>
+                  <span className="field-book-toc-title">{chapter.title}</span>
                 </button>
               ))}
             </div>
@@ -2006,8 +1990,10 @@ function App() {
               <div style={{ fontSize: "13px", letterSpacing: "0.18em", fontWeight: 900, color: "#84612c" }}>
                 CHAPTER {page.code}
               </div>
-              <h2 style={{ margin: "8px 0 0", fontSize: "27px", lineHeight: 1.25, color: "#12352f" }}>
-                {page.title}
+              <h2 className="field-book-chapter-title">
+                {(NOTEBOOK_TITLE_LINES[page.title] || [page.title]).map((line, index) => (
+                  <span key={`${page.id}-heading-${index}`}>{line}</span>
+                ))}
               </h2>
             </div>
 
@@ -2016,7 +2002,11 @@ function App() {
                 page.levels
                   .filter((level) => isNotebookLevelCompleted(level))
                   .map((level) => {
-                    const note = NOTEBOOK_LEVEL_NOTES[level];
+                    const note = NOTEBOOK_LEVEL_NOTES[level] || {
+                      chapterLabel: `第 ${level} 關`,
+                      titleLines: [CHAPTERS[level]?.title || `第 ${level} 關`],
+                      content: CHAPTERS[level]?.concept || ""
+                    };
                     const record = notebookCompletedRecords.find(
                       (item) => getRecordLevel(item) === level
                     );
@@ -2030,6 +2020,7 @@ function App() {
                     return (
                       <article
                         key={level}
+                        className="field-book-record-card"
                         style={{
                           borderRadius: "17px",
                           padding: "16px 18px",
@@ -2038,35 +2029,21 @@ function App() {
                           boxShadow: "0 8px 18px rgba(44, 31, 13, 0.10)"
                         }}
                       >
-                        <div style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          gap: "12px",
-                          alignItems: "center",
-                          marginBottom: "8px"
-                        }}>
-                          <div>
-                            <div style={{ margin: "0 0 4px", fontSize: "11px", letterSpacing: "0.14em", fontWeight: 800, color: "#84612c" }}>
-                              PLAY RECORD
-                            </div>
-                            <h3 style={{ margin: 0, fontSize: "18px", color: "#12352f" }}>
-                              {note.title}
+                        <div className="field-book-record-heading">
+                          <div className="field-book-record-heading-main">
+                            <div className="field-book-record-kicker">PLAY RECORD</div>
+                            <div className="field-book-record-level">{note.chapterLabel}</div>
+                            <h3 className="field-book-record-title">
+                              {note.titleLines.map((line, index) => (
+                                <span key={`${level}-record-title-${index}`}>{line}</span>
+                              ))}
                             </h3>
                           </div>
-                          <span style={{
-                            flex: "0 0 auto",
-                            fontSize: "12px",
-                            fontWeight: 900,
-                            borderRadius: "999px",
-                            padding: "5px 9px",
-                            background: "rgba(18, 53, 47, 0.14)",
-                            color: "#12352f"
-                          }}>
-                            已記錄
-                          </span>
+                          <span className="field-book-record-status">已記錄</span>
                         </div>
 
                         <div
+                          className="field-book-record-metrics"
                           style={{
                             display: "grid",
                             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
@@ -2087,11 +2064,25 @@ function App() {
                           <span style={{ gridColumn: "1 / -1" }}>
                             <strong>完成時間：</strong>{record?.completed_date || "--"} {record?.completed_time || ""}
                           </span>
+                          {level === 3 && (
+                            <span style={{ gridColumn: "1 / -1" }}>
+                              <strong>完成當下在線人數：</strong>{Number.isFinite(Number(record?.online_count_at_completion)) ? `${record.online_count_at_completion} 人` : "舊紀錄未保存"}
+                            </span>
+                          )}
                         </div>
 
-                        <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.72, color: "#36564d" }}>
-                          {note.content}
-                        </p>
+                        <div className="field-book-learning-notes">
+                          <div className="field-book-learning-label">
+                            <span>LEARNING NOTES</span>
+                            <strong>本關交通知識</strong>
+                          </div>
+                          {(Array.isArray(note.content) ? note.content : [{ title: "本關學習重點", text: String(note.content || "") }]).map((section, sectionIndex) => (
+                            <section className="field-book-learning-section" key={`${level}-learning-${sectionIndex}`}>
+                              <h4>{section.title}</h4>
+                              <p>{section.text}</p>
+                            </section>
+                          ))}
+                        </div>
                       </article>
                     );
                   })
@@ -2132,16 +2123,16 @@ function App() {
               aria-label="開啟日記側邊欄"
               title="日記"
             >
-              📔
+              <UiIcon name="notebook" size={23} strokeWidth={1.7} />
             </button>
 
             <section className="hero-copy">
-              <div className="hero-kicker">Traffic Puzzle Web App</div>
-              <h1 className="hero-title">你能找出城市裡被忽略的危險嗎？</h1>
+              <div className="hero-kicker">ROAD SAFETY CHALLENGE</div>
+              <h1 className="hero-title">郵差老張需要你的幫忙！</h1>
               <div className="typewriter-text hero-letter-text">{displayedText}</div>
               {showUI && !isEnvelopeOpening && (
               <button className="glow-btn hero-start-btn" onClick={handleOpenLevelSelect}>
-              開始探險吧
+              開始街道調查
               </button>
               )}
             </section>
@@ -2211,7 +2202,7 @@ function App() {
                     onClick={() => setShowDiaryDrawer(false)}
                     aria-label="關閉側邊欄"
                   >
-                    ✕
+                    <UiIcon name="close" size={19} />
                   </button>
                 </div>
 
@@ -2259,10 +2250,8 @@ function App() {
         <div className="prelude-screen">
           <section className="prelude-panel">
             <div className="prelude-kicker">STREET OBSERVATION · PRELUDE</div>
-            <h1 className="prelude-title">前導觀察任務</h1>
-            <p className="prelude-subtitle">
-              此頁目前先建立完整操作版型。正式題目、說明與選項內容會在後續確認後再填入。
-            </p>
+            <h1 className="prelude-title">{PRELUDE_TITLE}</h1>
+            <p className="prelude-subtitle">{PRELUDE_DESCRIPTION}</p>
 
             <div className="prelude-grid">
               {PRELUDE_BLOCKS.map((block, index) => {
@@ -2278,22 +2267,13 @@ function App() {
 
                     <div className="prelude-content-placeholder">
                       <h2>{block.title || `觀察項目 ${index + 1}`}</h2>
-                      <p>{block.description || "題目／說明內容待補"}</p>
-                    </div>
-
-                    <div className="prelude-choice-placeholder">
-                      <span>選項區</span>
-                      <small>內容待補</small>
+                      <p>{block.description}</p>
                     </div>
 
                     <div className="prelude-upload-zone">
-                      <div>
-                        <strong>觀察照片</strong>
-                        <p>照片會先保存在這台裝置並綁定本次任務；正式雲端同步會在後續接上。</p>
-                      </div>
-
+                      <strong>上傳觀察照片</strong>
                       <label className="prelude-upload-button">
-                        {photo ? "更換圖片" : "選擇圖片"}
+                        {photo ? "更換照片" : "選擇照片"}
                         <input
                           type="file"
                           accept="image/*"
@@ -2317,18 +2297,60 @@ function App() {
                         </div>
                       </div>
                     )}
+
+                    <label
+                      className={`prelude-choice-placeholder ${preludeChecks[block.id] ? "is-checked" : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={Boolean(preludeChecks[block.id])}
+                        onChange={(event) =>
+                          setPreludeChecks((prev) => ({
+                            ...prev,
+                            [block.id]: event.target.checked
+                          }))
+                        }
+                      />
+                      <span>我已觀察到這個街道元素</span>
+                    </label>
                   </article>
                 );
               })}
             </div>
 
             <div className="prelude-actions">
-              <button className="glow-btn prelude-continue-btn" onClick={handleFinishPrelude}>
-                進入正式關卡
-              </button>
-              <div className="prelude-dev-note">
-                Block 建置階段：目前暫不限制必須勾選或上傳照片才能繼續。
-              </div>
+              {showPreludeComplete ? (
+                <>
+                  <div
+                    className="prelude-dev-note"
+                    style={{
+                      fontSize: "1.05rem",
+                      lineHeight: 1.8,
+                      padding: "16px 18px",
+                      borderRadius: "16px",
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.14)"
+                    }}
+                  >
+                    {PRELUDE_COMPLETE_MESSAGE}
+                  </div>
+                  <button
+                    className="glow-btn prelude-continue-btn"
+                    onClick={handleEnterMissionsAfterPrelude}
+                  >
+                    進入正式關卡
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button className="glow-btn prelude-continue-btn" onClick={handleFinishPrelude}>
+                    完成前導觀察
+                  </button>
+                  <div className="prelude-dev-note">
+                    勾選與照片皆非必填，不會影響後續正式闖關。
+                  </div>
+                </>
+              )}
             </div>
           </section>
         </div>
@@ -2431,7 +2453,7 @@ function App() {
                             letterSpacing: "0.04em"
                           }}
                         >
-                          <span>{done ? "✓" : "○"}</span>
+                          <span className="mission-status-check">{done ? <UiIcon name="check" size={13} strokeWidth={2.2} /> : <span className="mission-status-empty" />}</span>
                           <span>{meta?.label || `第 ${level} 關`}</span>
                         </span>
                       );
@@ -2441,7 +2463,7 @@ function App() {
                   <p className="mission-file-theme">{file.subtitle}</p>
 
                   <div className="mission-file-footer" aria-hidden="true">
-                    <span>→</span>
+                    <UiIcon name="arrowRight" size={18} strokeWidth={1.8} />
                   </div>
                 </button>
               );
@@ -2452,31 +2474,52 @@ function App() {
         <div className={`card ${currentChapter >= 1 ? "mission-style-card" : ""} ${isWrong ? "wrong-glow" : ""}`}>
           <div className="status-bar">
             <div className="timer-display">
-              <span>⏰</span>
+              <UiIcon name="clock" size={17} strokeWidth={1.8} />
               <span>{formatTime(questionElapsedTime)}</span>
             </div>
 
             <div className="online-display">
-              <span>👥</span>
+              <UiIcon name="users" size={17} strokeWidth={1.8} />
               <span>{onlineCount}</span>
             </div>
           </div>
 
-          <h1 className="puzzle-title">
-            {CHAPTERS[currentChapter].title}
-          </h1>
+          <header className="puzzle-heading">
+            <div className="puzzle-chapter-label">
+              <span className="puzzle-chapter-rule" />
+              <span>{CHAPTERS[currentChapter].chapterLabel || `第 ${currentChapter} 關`}</span>
+              <span className="puzzle-chapter-en">CHAPTER {String(currentChapter).padStart(2, "0")}</span>
+            </div>
+            <h1 className="puzzle-title">
+              {(CHAPTERS[currentChapter].displayTitle || [CHAPTERS[currentChapter].title.replace(/^.*?｜/, "")]).map((line, index) => (
+                <span key={index}>{line}</span>
+              ))}
+            </h1>
+          </header>
 
 
           {isWrong ? (
             <div className="error-area">
               <p className="error-text">答案還不太對喔！</p>
+              <p className="hint-text" style={{ whiteSpace: "pre-line" }}>
+                {CHAPTERS[currentChapter].wrongHint}
+              </p>
               {!showHint ? (
                 <button className="help-btn" onClick={() => setShowHint(true)}>
                   查看提示
                 </button>
               ) : (
                 <>
-                  <p className="hint-text">{DEMO_WRONG_HINT}</p>
+                  <div
+                    className="hint-text"
+                    style={{ textAlign: "left", whiteSpace: "normal" }}
+                  >
+                    {(CHAPTERS[currentChapter].hints || []).map((hint, index) => (
+                      <p key={index} style={{ margin: index === 0 ? "0" : "12px 0 0" }}>
+                        {index + 1}. {hint}
+                      </p>
+                    ))}
+                  </div>
                   <button
                     className="glow-btn"
                     onClick={() => {
@@ -2493,56 +2536,20 @@ function App() {
           ) : (
             <>
                   {storyPhase === "task" ? (
-                    <div
-                      className="physical-task-panel"
-                      style={{
-                        position: "relative",
-                        marginTop: "10px",
-                        padding: "26px 24px 104px",
-                        borderRadius: "30px",
-                        background: "linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.06))",
-                        border: "1px solid rgba(255,255,255,0.14)",
-                        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 36px rgba(0,0,0,0.12)",
-                        textAlign: "left",
-                        overflow: "hidden",
-                        minHeight: "260px"
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontSize: "clamp(1.25rem, 3.2vw, 1.75rem)",
-                          fontWeight: 900,
-                          color: "#f5f2ea",
-                          marginBottom: "18px",
-                          letterSpacing: "0.02em"
-                        }}
-                      >
-                        【{CHAPTERS[currentChapter].taskTitle}】
+                    <section className="physical-task-panel" aria-labelledby="physical-task-title">
+                      <div className="physical-task-heading">
+                        <span className="physical-task-kicker">MISSION BRIEF</span>
+                        <h2 id="physical-task-title">{CHAPTERS[currentChapter].taskTitle}</h2>
+                        <span className="physical-task-heading-line" />
                       </div>
-
-                      <div
-                        style={{
-                          fontSize: "clamp(1.12rem, 2.8vw, 1.45rem)",
-                          lineHeight: 1.95,
-                          color: "rgba(255,255,255,0.95)",
-                          whiteSpace: "pre-line",
-                          maxWidth: "78%"
-                        }}
-                      >
-                        {CHAPTERS[currentChapter].taskContent}
+                      <div className="physical-task-copy">
+                        {CHAPTERS[currentChapter].taskContent.split("\n\n").map((paragraph, index) => (
+                          <p className={index === 0 ? "is-lead" : ""} key={`${currentChapter}-task-${index}`}>
+                            {paragraph}
+                          </p>
+                        ))}
                       </div>
-
-                      <div
-                        style={{
-                          position: "absolute",
-                          right: "12px",
-                          bottom: "8px",
-                          pointerEvents: "none"
-                        }}
-                      >
-                        <TrafficPromptIllustration level={currentChapter} />
-                      </div>
-                    </div>
+                    </section>
                   ) : (
                     <div className="typewriter-text">{displayedText}</div>
                   )}
@@ -2560,6 +2567,7 @@ function App() {
                       {isCompletedViewer ? (
                         <>
                           <div
+                            className="read-only-message"
                             style={{
                               width: "100%",
                               padding: "15px 18px",
@@ -2572,7 +2580,8 @@ function App() {
                               textAlign: "center"
                             }}
                           >
-                            🔒 此活動碼已完成全部任務，目前為唯讀模式。你可以查看關卡內容與闖關紀錄，但不能再次作答。
+                            <UiIcon name="lock" size={18} />
+                            <span>此活動碼已完成全部任務，目前為唯讀模式。你可以查看關卡內容與闖關紀錄，但不能再次作答。</span>
                           </div>
                           <button
                             className="back-page-btn"
@@ -2610,7 +2619,7 @@ function App() {
       {showLoginModal && (
         <div className="overlay transition-overlay">
           <div className="transition-card float-in-card">
-            <h2 className="puzzle-title">🪪 玩家登入</h2>
+            <h2 className="puzzle-title modal-heading"><UiIcon name="id" size={24} /> 玩家登入</h2>
 
             <div style={{
               fontSize: "17px",
@@ -2663,7 +2672,7 @@ function App() {
       {showExitConfirm && (
         <div className="overlay transition-overlay">
           <div className="transition-card float-in-card">
-            <h2 className="puzzle-title">⚠️ 確認返回</h2>
+            <h2 className="puzzle-title modal-heading"><UiIcon name="alert" size={23} /> 確認返回</h2>
             <div className="typewriter-text transition-text">
               跳出即須重新挑戰，確定嗎？
             </div>
@@ -2705,7 +2714,9 @@ function App() {
           <div
             className="transition-card float-in-card"
             style={{
-              width: "min(88vw, 430px)",
+              width: "min(92vw, 680px)",
+              maxHeight: "84vh",
+              overflowY: "auto",
               borderRadius: "30px",
               padding: "42px 34px 36px",
               textAlign: "center",
@@ -2724,8 +2735,7 @@ function App() {
                 fontSize: "clamp(2rem, 7vw, 2.8rem)",
                 lineHeight: 1.15,
                 color: "#173f36",
-                fontFamily:
-                  "'Noto Serif TC', 'Songti TC', 'PMingLiU', serif",
+                fontFamily: "Noto Sans TC, sans-serif",
                 fontWeight: 900,
                 letterSpacing: "0.08em"
               }}
@@ -2737,8 +2747,8 @@ function App() {
               className="typewriter-text transition-text"
               style={{
                 margin: "0 auto 30px",
-                maxWidth: "320px",
-                textAlign: "center",
+                maxWidth: "580px",
+                textAlign: "left",
                 fontSize: "clamp(1.05rem, 4.4vw, 1.22rem)",
                 lineHeight: 1.85,
                 color: "#3b5b52",
@@ -2777,14 +2787,17 @@ function App() {
         <div className="final-completion-screen">
           <section className="final-completion-card">
             <div className="final-completion-kicker">MISSION COMPLETE</div>
-            <div className="final-completion-mark">✓</div>
+            <div className="final-completion-mark"><UiIcon name="check" size={34} strokeWidth={1.8} /></div>
             <h1>CROSSWALK</h1>
             <p className="final-completion-meaning">是「行人穿越道」的意思。</p>
             <div className="final-completion-message">
-              恭喜完成所有關卡，請打開最後一包信封！
+              恭喜完成所有關卡，請打開最後一包信封，裡頭是郵差老張想送你的謝禮與一段話！
+              <div style={{ marginTop: "12px", fontSize: "0.92em", opacity: 0.86 }}>
+                郵差老張給你的謝禮，和他的一段話
+              </div>
             </div>
             <button className="glow-btn final-completion-btn" onClick={handleOpenResultSummary}>
-              查看任務總結
+              我想查看闖關總結
             </button>
           </section>
         </div>
@@ -2829,24 +2842,9 @@ function App() {
               className="field-notebook-close"
               onClick={() => setShowNotebook(false)}
               aria-label="關閉闖關紀錄"
-              style={{
-                position: "absolute",
-                top: "-14px",
-                right: "-14px",
-                zIndex: 5,
-                width: "54px",
-                height: "54px",
-                borderRadius: "50%",
-                border: "1px solid rgba(247,231,189,0.28)",
-                background: "rgba(231,184,79,0.94)",
-                color: "#11332d",
-                fontSize: "32px",
-                lineHeight: 1,
-                cursor: "pointer",
-                boxShadow: "0 12px 26px rgba(0,0,0,0.28)"
-              }}
+
             >
-              ×
+              <UiIcon name="close" size={22} strokeWidth={1.7} />
             </button>
 
             <section
@@ -2875,53 +2873,27 @@ function App() {
 
               <div
                 className="field-book-controls"
-                style={{
-                  position: "absolute",
-                  left: "32px",
-                  right: "32px",
-                  bottom: "24px",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  pointerEvents: "none"
-                }}
+
               >
                 <button
                   className="field-book-nav"
                   onClick={prevBookPage}
                   disabled={currentBookPage === 0}
-                  style={{
-                    pointerEvents: "auto",
-                    border: "1px solid rgba(247,231,189,0.18)",
-                    borderRadius: "999px",
-                    padding: "9px 16px",
-                    background: currentBookPage === 0 ? "rgba(18,53,47,0.16)" : "rgba(18,53,47,0.92)",
-                    color: currentBookPage === 0 ? "rgba(18,53,47,0.44)" : "#f7e7bd",
-                    fontWeight: 900,
-                    letterSpacing: "0.08em",
-                    cursor: currentBookPage === 0 ? "default" : "pointer"
-                  }}
+
                 >
-                  ← PREV
+                  <UiIcon name="arrowLeft" size={16} />
+                  <span>PREV</span>
                 </button>
 
                 <button
                   className="field-book-nav"
                   onClick={nextBookPage}
                   disabled={currentBookPage >= (isMobileLayout ? notebookPagesForLayout.length - 1 : notebookPagesForLayout.length - 2)}
-                  style={{
-                    pointerEvents: "auto",
-                    border: "1px solid rgba(247,231,189,0.18)",
-                    borderRadius: "999px",
-                    padding: "9px 16px",
-                    background: currentBookPage >= (isMobileLayout ? notebookPagesForLayout.length - 1 : notebookPagesForLayout.length - 2) ? "rgba(18,53,47,0.16)" : "rgba(18,53,47,0.92)",
-                    color: currentBookPage >= (isMobileLayout ? notebookPagesForLayout.length - 1 : notebookPagesForLayout.length - 2) ? "rgba(18,53,47,0.44)" : "#f7e7bd",
-                    fontWeight: 900,
-                    letterSpacing: "0.08em",
-                    cursor: currentBookPage >= (isMobileLayout ? notebookPagesForLayout.length - 1 : notebookPagesForLayout.length - 2) ? "default" : "pointer"
-                  }}
+
                 >
-                  NEXT →
+                  {currentBookPage >= (isMobileLayout ? notebookPagesForLayout.length - 1 : notebookPagesForLayout.length - 2)
+                    ? <span>最後一頁</span>
+                    : <><span>NEXT</span><UiIcon name="arrowRight" size={16} /></>}
                 </button>
               </div>
             </section>
@@ -2951,6 +2923,8 @@ function App() {
           return {
             level,
             title: CHAPTERS[level]?.title || `第 ${level} 關`,
+            chapterLabel: CHAPTERS[level]?.chapterLabel || `第 ${level} 關`,
+            titleLines: CHAPTERS[level]?.displayTitle || [CHAPTERS[level]?.title || `第 ${level} 關`],
             time: Number(record?.time_seconds || 0),
             wrong: Boolean(record?.wrong),
             attempts: Number(record?.attempt_count || (record?.wrong ? 2 : record ? 1 : 0)),
@@ -3025,11 +2999,14 @@ function App() {
                   }}
                 >
                   <div style={{ borderRadius: "20px", padding: "18px", background: "#173f36", color: "#f4efe3" }}>
-                    <div style={{ fontSize: "13px", opacity: 0.82 }}>同梯次名次</div>
+                    <div style={{ fontSize: "13px", opacity: 0.82 }}>完賽名次（依總遊玩時間排序）</div>
                     <strong style={{ fontSize: "32px" }}>{finalRank ? `第 ${finalRank} 名` : "計算中"}</strong>
+                    <div style={{ marginTop: "4px", fontSize: "13px", opacity: 0.78 }}>
+                      目前共有 {finalRankTotal || "--"} 位玩家完成全部關卡
+                    </div>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
                     <div style={{ borderRadius: "20px", padding: "16px", background: "#d9a246", color: "#173f36" }}>
                       <div style={{ fontSize: "13px", opacity: 0.82 }}>總遊玩時間</div>
                       <strong style={{ fontSize: "26px" }}>{formatTime(demoTotalSeconds)}</strong>
@@ -3038,6 +3015,11 @@ function App() {
                     <div style={{ borderRadius: "20px", padding: "16px", background: "#e8eee5", color: "#173f36" }}>
                       <div style={{ fontSize: "13px", opacity: 0.82 }}>答題正確率</div>
                       <strong style={{ fontSize: "26px" }}>{answerAccuracy}%</strong>
+                    </div>
+
+                    <div style={{ gridColumn: "1 / -1", borderRadius: "18px", padding: "14px 16px", background: "rgba(23,63,54,0.09)", color: "#173f36" }}>
+                      <div style={{ fontSize: "13px", opacity: 0.78 }}>完成當下在線人數</div>
+                      <strong style={{ fontSize: "24px" }}>{Number.isFinite(Number(finalRecord?.online_count_at_completion)) ? `${finalRecord.online_count_at_completion} 人` : "此筆舊紀錄沒有保存"}</strong>
                     </div>
                   </div>
                 </div>
@@ -3084,7 +3066,14 @@ function App() {
                           lineHeight: 1.55
                         }}
                       >
-                        <strong style={{ color: "#173f36" }}>{item.title}</strong>
+                        <strong className="result-level-title">
+                          <span className="result-level-label">{item.chapterLabel}</span>
+                          <span className="result-level-lines">
+                            {item.titleLines.map((line, index) => (
+                              <span key={`${item.level}-result-title-${index}`}>{line}</span>
+                            ))}
+                          </span>
+                        </strong>
                         <span>{item.completed ? formatTime(item.time) : "--"}</span>
                         <span>{item.completed ? `${item.wrong ? "修正後答對" : "首次答對"} · ${item.attempts}次` : "未完成"}</span>
 
@@ -3138,11 +3127,18 @@ function App() {
                             boxShadow: "inset 0 1px 0 rgba(255,255,255,0.2)"
                           }}
                         >
-                          ✓
+                          <UiIcon name="check" size={14} strokeWidth={2.3} />
                         </span>
 
                         <div>
-                          <strong style={{ display: "block", marginBottom: "5px", color: "#173f36" }}>{item.title}</strong>
+                          <strong className="result-concept-title">
+                            <span>{item.chapterLabel}</span>
+                            <span className="result-concept-title-lines">
+                              {item.titleLines.map((line, index) => (
+                                <span key={`${item.level}-concept-title-${index}`}>{line}</span>
+                              ))}
+                            </span>
+                          </strong>
                           <p style={{ margin: 0, color: "#52655d", lineHeight: 1.7, fontSize: "15px" }}>
                             {item.concept}
                           </p>
@@ -3156,7 +3152,7 @@ function App() {
                   <div className="street-observation-review-head">
                     <span>STREET OBSERVATION</span>
                     <h2>今天的街道觀察</h2>
-                    <p>照片會跟著本次任務保留在這台裝置，方便完成後回顧；正式題目與說明之後再補入。</p>
+                    <p>這些照片記錄了你在任務開始前發現的街道元素，完成調查後，可以回頭看看自己找到了哪些通行問題。</p>
                   </div>
 
                   {Object.keys(preludePhotos).length > 0 ? (

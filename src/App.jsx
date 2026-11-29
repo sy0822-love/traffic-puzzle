@@ -261,60 +261,48 @@ const DEMO_KNOWLEDGE_POINTS = {
 const NOTEBOOK_LEARNING_RECORDS = {
   1: [
     {
-      title: "人行道是行人的通行空間",
-      text: "人行道是專門提供行人行走的空間，讓行人不必和汽機車共用車道。它不只是路邊的一條鋪面，更重要的是要讓人能從出發地一路安全、連續地走到目的地。"
+      title: "安全的人行道要連續、暢通",
+      text: "人行道要讓行人可以一路安全通行，不應被違停車輛、三角錐或設施阻斷。通行空間足夠，行人才不用被迫走進車道。"
     },
     {
-      title: "安全的人行道需要哪些條件？",
-      text: "安全的人行道應該連續、平坦、暢通，並保留足夠的寬度。小朋友、長者、輪椅使用者，以及推嬰兒車的人，都需要有足夠空間順利通過。因此，設計人行道時，不能只看有沒有鋪設，也要看實際上好不好走。"
+      title: "遇到障礙物先確認來車",
+      text: "如果前方被擋住，不要直接繞進車道。先停在安全位置，觀察前後來車，確認真的安全後再通過。"
     },
     {
-      title: "障礙物為什麼會造成危險？",
-      text: "三角錐、停在車格外的汽機車，以及燈桿、電線桿、號誌桿或變電箱，如果占用人行道，就可能讓通行空間變窄或中斷。行人因此需要繞路，甚至被迫走到車道上，增加與車輛接近的風險。"
-    },
-    {
-      title: "遇到障礙物時怎麼做？",
-      text: "不要突然走進車道，也不要只顧著繞過障礙物。先停在安全的位置，觀察前後來車與周遭環境，確認有安全空間再通過；如果沒有安全的通行方式，就請老師或大人協助。"
+      title: "好的步行環境要人人都能走",
+      text: "平坦、連續且有足夠寬度的人行空間，才能讓小朋友、長者、輪椅使用者和推嬰兒車的人都安心通行。"
     }
   ],
   2: [
     {
-      title: "停｜先在安全的位置停下",
-      text: "走到路口時，先在安全的位置停下，不要急著跨出路緣，也不要站在大型車旁或容易被遮住的位置。停下來，才能有時間觀察路口狀況。"
+      title: "停｜先停在安全位置",
+      text: "到路口先停下來，不要急著跨出路緣，也避免站在會被車輛或障礙物遮住的位置。"
     },
     {
-      title: "看｜確認各方向的車輛",
-      text: "過馬路前要左右查看，除了直行車，也要留意正在轉彎的汽車、機車和其他可能接近的車輛。也要注意視線死角，確認駕駛看得到自己，並且車輛確實減速或停讓。看到綠燈或斑馬線，不代表可以完全不看車。"
+      title: "看｜確認左右與轉彎來車",
+      text: "除了左右直行車，也要注意轉彎車和視線死角。即使是綠燈或斑馬線，也要確認車輛真的有停讓。"
     },
     {
-      title: "聽｜留意看不到的車聲",
-      text: "仔細聽引擎聲、喇叭聲或其他車輛接近的聲音，可以幫助我們察覺視線外的車輛。不過，沒有聽到車聲不代表一定安全，聽覺只能補充觀察，不能取代左右查看。"
+      title: "聽｜用聲音補充觀察",
+      text: "引擎聲、喇叭聲能提醒我們有車靠近，但沒有聽到聲音不代表安全，仍要用眼睛確認。"
     },
     {
-      title: "想｜確認現在適不適合通過",
-      text: "把看到的號誌、車輛動向和自己的行走路線一起想一遍：車輛是否停讓？有沒有轉彎車？從起點到對面是否有安全的通行空間？確認安全後再開始通過。"
-    },
-    {
-      title: "通過時仍要保持注意",
-      text: "開始過馬路後，仍要持續注意周圍車輛，不奔跑、不嬉鬧，也不要低頭看手機。『停、看、聽、想』不是只做一次就結束，而是幫助我們在通過路口前做出安全判斷。"
+      title: "想｜判斷現在能不能過",
+      text: "把號誌、車流和自己的行走路線一起想一遍。確認車輛停讓、路線清楚，再開始通過，過程中也要繼續注意周圍。"
     }
   ],
   3: [
     {
-      title: "道路設計也能保護行人",
-      text: "安全的道路不只是讓車子順利通過，也要讓行人有清楚、連續的通行空間。不同的道路設施有不同用途，例如幫助行人更容易被看見、提醒車輛注意行人、降低車速，或提供更安全的等候與穿越空間。"
+      title: "道路設計也能降低危險",
+      text: "安全設施可以提醒駕駛注意行人、降低車速，或提供更清楚的等候與穿越空間。每種設計都在解決不同的道路風險。"
     },
     {
-      title: "六種道路設計，各自解決不同問題",
-      text: "謎題卡介紹的六種設計，並不是單純用來裝飾道路；每一種設施都在改善某種用路情況。觀察道路設施時，可以想一想：它主要保護誰？提醒了哪一種用路人？又減少了什麼危險？實際設施名稱與個別功能，請搭配謎題卡上的說明一起記住。"
+      title: "人行道能把人和車分開",
+      text: "連續、平坦又暢通的人行道，可以減少行人直接暴露在車流中的時間，也讓路口的行走路線更清楚。"
     },
     {
-      title: "人行道為什麼這麼重要？",
-      text: "人行道能把行人和車輛的通行空間分開，減少行人直接暴露在車流中的機會。好的設計需要讓人行道保持連續、平坦、暢通，並且在路口順利銜接穿越道。如果人行道中斷、太窄或被物品占用，行人就可能被迫走到車道上。"
-    },
-    {
-      title: "縮短斑馬線，能帶來什麼幫助？",
-      text: "行人穿越道路的距離越長，通常就需要在車道中停留越久。透過適當的道路設計縮短穿越距離，可以減少行人暴露在車流中的時間，也讓過馬路更容易掌握。不過，無論斑馬線長短，過馬路前都要先觀察車輛並確認安全。"
+      title: "縮短穿越距離更安全",
+      text: "斑馬線越長，行人在車道中停留的時間通常越久。適當的道路設計能縮短穿越距離，降低行人與車輛發生衝突的機會。"
     }
   ]
 };
@@ -477,14 +465,14 @@ const NOTEBOOK_PAGES = [
     ]
   },
   { type: "chapter", id: "case-01", code: "01", title: "安全的步行空間藏著一段密語", levels: [1] },
-  { type: "blank" },
+  { type: "learning", id: "case-01-learning", code: "01", level: 1, title: "安全的步行空間藏著一段密語" },
   { type: "chapter", id: "case-02", code: "02", title: "過馬路前四步驟藏了什麼密碼", levels: [2] },
-  { type: "blank" },
+  { type: "learning", id: "case-02-learning", code: "02", level: 2, title: "過馬路前四步驟藏了什麼密碼" },
   { type: "chapter", id: "case-03", code: "03", title: "6個神奇的設計讓馬路變安全", levels: [3] },
-  { type: "blank" }
+  { type: "learning", id: "case-03-learning", code: "03", level: 3, title: "6個神奇的設計讓馬路變安全" }
 ];
 
-const MOBILE_NOTEBOOK_PAGES = NOTEBOOK_PAGES.filter((page) => page.type !== "blank");
+const MOBILE_NOTEBOOK_PAGES = NOTEBOOK_PAGES;
 
 const NOTEBOOK_TITLE_LINES = {
   "安全的步行空間藏著一段密語": ["安全的步行空間", "藏著一段密語"],
@@ -586,6 +574,7 @@ function App() {
   const [finalRank, setFinalRank] = useState(null);
   const [finalRankTotal, setFinalRankTotal] = useState(0);
   const [reportImageUrl, setReportImageUrl] = useState("");
+  const [observationImageUrl, setObservationImageUrl] = useState("");
 
   const [onlineCount, setOnlineCount] = useState(0);
   const [visibleLevelCount, setVisibleLevelCount] = useState(0);
@@ -615,6 +604,7 @@ function App() {
   const [notebookPage, setNotebookPage] = useState(1);
   const [notebookView, setNotebookView] = useState("index");
   const [currentBookPage, setCurrentBookPage] = useState(0);
+  const [notebookTurnDirection, setNotebookTurnDirection] = useState("forward");
   const [selectedNotebookCase, setSelectedNotebookCase] = useState(null);
   const [expandedCaseId, setExpandedCaseId] = useState(null);
 
@@ -716,10 +706,16 @@ function App() {
       (item) => item.game_completed === true
     );
 
+    const completedSessionId = completedRecord?.session_id || "";
+    const completedSessionRecords = completedSessionId
+      ? allRecords.filter((item) => item.session_id === completedSessionId)
+      : allRecords;
+
     return {
       completed: Boolean(completedRecord),
-      completedSessionId: completedRecord?.session_id || "",
-      records: allRecords
+      completedSessionId,
+      records: completedSessionRecords,
+      allRecords
     };
   };
 
@@ -771,34 +767,28 @@ function App() {
       return;
     }
 
-    // 測試帳號：不等待 Firestore 完成狀態查詢，直接建立新 session 進入前導 Block。
-    // 這可避免測試時因 Firebase 權限、網路或查詢延遲造成「按登入沒反應」。
-    if (TEST_ACCESS_CODES.has(trimmedCode)) {
-      const newSessionId = createGameSessionId();
-      resetRunForNewLogin(newSessionId);
-      saveUserSession(matchedUser.userName, matchedUser.userCode);
-      setAuthError("");
-      setShowLoginModal(false);
-      setIsEnvelopeOpening(false);
-      setShowPrelude(true);
-      setShowLevelSelect(false);
-      return;
-    }
-
-    // 正式活動碼維持原本邏輯：Firebase 完成狀態只決定是否能再次作答，不阻擋有效碼登入。
     saveUserSession(matchedUser.userName, matchedUser.userCode);
     setAuthError("");
 
     try {
-      const gameData = await getUserGameData(matchedUser.userCode);
+      // 所有活動碼（包含測試碼）都要先查 Firestore。
+      // 否則已完成的測試碼會被當成新玩家，再次建立 session。
+      const gameData = await Promise.race([
+        getUserGameData(matchedUser.userCode),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("完成狀態查詢逾時")), 5000)
+        )
+      ]);
 
       if (gameData.completed) {
-        // 已完成者：登入後立刻把 Firestore 的完整歷史紀錄放進 records。
-        // 不再等待另一個 useEffect 二次查詢，避免重登時卡片與 Notebook 短暫/永久空白。
+        // 已完成者：只載入「真正完成那一次 session」的紀錄，
+        // 避免多次測試的歷史資料互相混用。
         sessionStorage.removeItem("trafficPuzzleGameSessionId");
         setGameSessionId(gameData.completedSessionId);
         setIsCompletedViewer(true);
         setRecords(gameData.records);
+        setUnlockedLevel(1);
+        localStorage.setItem(STORAGE_KEY, "1");
         setHasStartedGame(false);
         setCurrentChapter(1);
         setGameStartTime(null);
@@ -806,9 +796,9 @@ function App() {
         setQuestionElapsedTime(0);
         setTotalElapsedTime(0);
         setShowPrelude(false);
+        setShowFinalCompletion(false);
         setShowLevelSelect(true);
       } else {
-        // 未完成者：每次重新登入建立全新 run，從第一關與 00:00 重新開始。
         const newSessionId = createGameSessionId();
         resetRunForNewLogin(newSessionId);
         saveUserSession(matchedUser.userName, matchedUser.userCode);
@@ -816,8 +806,6 @@ function App() {
         setShowLevelSelect(false);
       }
     } catch (error) {
-      // Firebase 查詢失敗不再阻擋登入。
-      // 先讓玩家進入任務頁；錯誤只記錄在 Console，避免有效活動碼完全無法登入。
       console.error("檢查活動碼完成狀態失敗，但仍允許登入：", error);
 
       const newSessionId = createGameSessionId();
@@ -829,27 +817,7 @@ function App() {
 
     setAuthError("");
     setShowLoginModal(false);
-  };
-
-  const handleLogoutUser = () => {
-    localStorage.removeItem("trafficPuzzleUserName");
-    localStorage.removeItem("trafficPuzzleUserCode");
-    sessionStorage.removeItem("trafficPuzzleGameSessionId");
-    setUserName("");
-    setUserCode("");
-    setGameSessionId("");
-    setIsCompletedViewer(false);
-    setFinalRank(null);
-    setFinalRankTotal(0);
-    setLoginCodeInput("");
-    setAuthError("");
-    setShowDiaryDrawer(false);
-    setShowLevelSelect(false);
-    setShowPrelude(false);
-    setShowFinalCompletion(false);
-    setPreludePhotos({});
-    setPreludePhotoNames({});
-    setHasStartedGame(false);
+    setIsEnvelopeOpening(false);
   };
 
   const onlineUserId = useMemo(() => {
@@ -1154,9 +1122,11 @@ function App() {
 
   const handleFinishPrelude = () => {
     // 前導關不計時、不算正式關卡，也不影響答題正確率。
-    // 目前勾選與照片皆為非強制，學生可以直接完成前導。
-    setShowPreludeComplete(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // 按一次即直接進入任務檔案，不再經過第二個確認步驟。
+    setShowPreludeComplete(false);
+    setShowPrelude(false);
+    setShowLevelSelect(true);
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   const handleEnterMissionsAfterPrelude = () => {
@@ -1405,7 +1375,16 @@ function App() {
         });
 
           if (isFinalLevel) {
-            // 最終關完成後立即切成唯讀模式，避免同一頁面再次作答。
+            // 最終關完成後立即從 Firestore 回讀同一個完成 session，
+            // 讓 Notebook / 成果頁使用伺服器上的正式紀錄，而不是只靠 local state。
+            try {
+              const synced = await getUserGameData(userCode);
+              if (synced.completedSessionId === gameSessionId && synced.records.length) {
+                setRecords(synced.records);
+              }
+            } catch (syncError) {
+              console.error("完成後同步闖關紀錄失敗，先保留本機紀錄：", syncError);
+            }
             setIsCompletedViewer(true);
           }
 
@@ -1492,94 +1471,69 @@ function App() {
     };
   };
 
-  const handleDownloadResult = () => {
-    const demoLevels = [1, 2, 3];
-    const completedRecords = getUniqueRecords(records).filter((record) => {
-      const level = Number(String(record.puzzle_id).replace("puzzle_0", ""));
-      return demoLevels.includes(level);
-    });
+  const downloadCanvasImage = (canvas, fileName, previewSetter) => {
+    const dataUrl = canvas.toDataURL("image/png");
+    previewSetter(dataUrl);
+    const link = document.createElement("a");
+    link.download = fileName;
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
 
-    const finalRecord = completedRecords.find(
-      (record) => record.puzzle_id === `puzzle_0${DEMO_END_LEVEL}`
-    );
+  const drawRoundedRect = (ctx, x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fill();
+  };
 
-    const totalSeconds = Number(finalRecord?.total_seconds || totalElapsedTime || 0);
-    const onlineCountAtCompletion = Number(
-      finalRecord?.online_count_at_completion ?? onlineCount
-    );
-    const wrongRecords = completedRecords.filter((record) => record.wrong);
+  const drawWrappedText = (ctx, value, x, y, maxWidth, lineHeight, maxLines = 4) => {
+    const chars = String(value || "").split("");
+    let line = "";
+    let currentY = y;
+    let writtenLines = 0;
+    for (const char of chars) {
+      const testLine = line + char;
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        ctx.fillText(line, x, currentY);
+        line = char;
+        currentY += lineHeight;
+        writtenLines += 1;
+        if (writtenLines >= maxLines - 1) break;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) ctx.fillText(line, x, currentY);
+    return currentY + lineHeight;
+  };
 
-    const levelRows = demoLevels.map((level) => {
-      const record = completedRecords.find(
-        (item) => item.puzzle_id === `puzzle_0${level}`
-      );
+  const loadCanvasImage = (src) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
 
-      return {
-        level,
-        title: CHAPTERS[level]?.title || `第 ${level} 關`,
-        time: Number(record?.time_seconds || 0),
-        wrong: Boolean(record?.wrong),
-        attempts: Number(record?.attempt_count || (record?.wrong ? 2 : record ? 1 : 0)),
-        completed: Boolean(record),
-        concept: CHAPTERS[level]?.concept || DEMO_KNOWLEDGE_POINTS[level] || ""
-      };
-    });
-
-    const completedCount = levelRows.filter((item) => item.completed).length;
-    const totalAttempts = levelRows.reduce((sum, item) => sum + Number(item.attempts || 0), 0);
-    const answerAccuracy = totalAttempts > 0
-      ? Math.round((completedCount / totalAttempts) * 100)
-      : 0;
-    const accuracyText = `${answerAccuracy}%`;
-    const maxTime = Math.max(...levelRows.map((item) => item.time || 0), 1);
-
-    const canvas = document.createElement("canvas");
-    const scale = 2;
+  const handleDownloadObservation = async () => {
     const width = 1080;
-    const height = 1500;
+    const height = 1600;
+    const scale = 2;
+    const canvas = document.createElement("canvas");
     canvas.width = width * scale;
     canvas.height = height * scale;
-
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
-
-    const roundRect = (x, y, w, h, r) => {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-      ctx.fill();
-    };
-
-    const wrapText = (value, x, y, maxWidth, lineHeight, maxLines = 2) => {
-      const chars = String(value || "").split("");
-      let line = "";
-      let currentY = y;
-      let lines = 0;
-
-      for (const char of chars) {
-        const testLine = line + char;
-        if (ctx.measureText(testLine).width > maxWidth && line) {
-          ctx.fillText(line, x, currentY);
-          line = char;
-          currentY += lineHeight;
-          lines += 1;
-          if (lines >= maxLines - 1) break;
-        } else {
-          line = testLine;
-        }
-      }
-
-      if (line) ctx.fillText(line, x, currentY);
-      return currentY + lineHeight;
-    };
 
     const bg = ctx.createLinearGradient(0, 0, width, height);
     bg.addColorStop(0, "#0f332e");
@@ -1588,116 +1542,237 @@ function App() {
     ctx.fillRect(0, 0, width, height);
 
     ctx.fillStyle = "#f4ead0";
-    roundRect(72, 70, 936, 1360, 42);
-
+    drawRoundedRect(ctx, 62, 58, 956, 1484, 42);
     ctx.fillStyle = "#fffaf0";
-    roundRect(108, 108, 864, 1288, 32);
+    drawRoundedRect(ctx, 96, 92, 888, 1416, 30);
 
+    ctx.fillStyle = "#a36f2f";
+    ctx.font = "700 24px 'Noto Sans TC', sans-serif";
+    ctx.fillText("STREET OBSERVATION", 138, 160);
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 28px 'Noto Sans TC', sans-serif";
-    ctx.fillText("TRAFFIC PUZZLE CLEAR REPORT", 152, 176);
-
-    ctx.font = "bold 60px 'Noto Sans TC', sans-serif";
-    ctx.fillText("闖關結果紀錄表", 152, 258);
-
+    ctx.font = "900 58px 'Noto Sans TC', sans-serif";
+    ctx.fillText("今天的街道觀察", 138, 232);
     ctx.fillStyle = "#52655d";
-    ctx.font = "24px 'Noto Sans TC', sans-serif";
-    ctx.fillText(`${userName || userCode || "玩家"} 的交通安全學習成果`, 152, 304);
-    ctx.font = "20px 'Noto Sans TC', sans-serif";
-    ctx.fillText(`完成當下在線：${onlineCountAtCompletion} 人｜完賽玩家：${finalRankTotal} 人`, 152, 338);
+    ctx.font = "25px 'Noto Sans TC', sans-serif";
+    ctx.fillText(`${userName || userCode || "玩家"}｜${new Date().toLocaleDateString("zh-TW")}`, 138, 278);
+    ctx.font = "23px 'Noto Sans TC', sans-serif";
+    drawWrappedText(
+      ctx,
+      "回顧任務開始前觀察到的街道元素。觀察道路時，記得站在安全位置並留意周圍來車。",
+      138,
+      326,
+      800,
+      34,
+      2
+    );
 
-    const stats = [
-      ["完賽名次", finalRank ? `第 ${finalRank} 名` : "計算中"],
-      ["總遊玩時間", formatTime(totalSeconds)],
-      ["答題正確率", accuracyText]
-    ];
+    const items = PRELUDE_BLOCKS.map((block, index) => ({
+      ...block,
+      index,
+      checked: Boolean(preludeChecks[block.id]),
+      photo: preludePhotos[block.id] || ""
+    }));
 
-    let statX = 152;
-    stats.forEach(([label, value], idx) => {
-      ctx.fillStyle = idx === 1 ? "#d7a246" : "#173f36";
-      roundRect(statX, 354, 240, 118, 22);
-      ctx.fillStyle = idx === 1 ? "#173f36" : "#f7e7bd";
-      ctx.font = "20px 'Noto Sans TC', sans-serif";
-      ctx.fillText(label, statX + 26, 396);
-      ctx.font = "bold 38px 'Noto Sans TC', sans-serif";
-      ctx.fillText(value, statX + 26, 448);
-      statX += 270;
-    });
+    const loaded = await Promise.all(items.map(async (item) => {
+      if (!item.photo) return { ...item, img: null };
+      try { return { ...item, img: await loadCanvasImage(item.photo) }; }
+      catch { return { ...item, img: null }; }
+    }));
 
-    ctx.fillStyle = "#173f36";
-    ctx.font = "bold 34px 'Noto Sans TC', sans-serif";
-    ctx.fillText("學習趨勢表", 152, 554);
+    let y = 410;
+    for (const item of loaded) {
+      ctx.fillStyle = "#f6f0e2";
+      drawRoundedRect(ctx, 132, y, 816, 322, 24);
 
-    // Table header
-    ctx.fillStyle = "#e8d6aa";
-    roundRect(152, 584, 776, 58, 16);
-    ctx.fillStyle = "#173f36";
-    ctx.font = "bold 22px 'Noto Sans TC', sans-serif";
-    ctx.fillText("關卡", 182, 622);
-    ctx.fillText("時間", 508, 622);
-    ctx.fillText("狀態", 690, 622);
-
-    let y = 660;
-    levelRows.forEach((item) => {
-      ctx.fillStyle = "#fbf6e8";
-      roundRect(152, y, 776, 78, 16);
+      ctx.fillStyle = item.checked ? "#173f36" : "#9aa39f";
+      ctx.beginPath();
+      ctx.arc(166, y + 48, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f7e7bd";
+      ctx.font = "900 22px 'Noto Sans TC', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(item.checked ? "✓" : String(item.index + 1), 166, y + 56);
+      ctx.textAlign = "left";
 
       ctx.fillStyle = "#173f36";
-      ctx.font = "bold 22px 'Noto Sans TC', sans-serif";
-      ctx.fillText(item.title, 182, y + 48);
+      ctx.font = "900 28px 'Noto Sans TC', sans-serif";
+      drawWrappedText(ctx, item.title, 202, y + 56, 700, 36, 2);
 
+      const px = 166;
+      const py = y + 98;
+      const boxW = 748;
+      const boxH = 184;
+      ctx.fillStyle = "#e9e2d2";
+      drawRoundedRect(ctx, px, py, boxW, boxH, 18);
+      if (item.img) {
+        const ratio = Math.max(boxW / item.img.width, boxH / item.img.height);
+        const dw = item.img.width * ratio;
+        const dh = item.img.height * ratio;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px, py, boxW, boxH);
+        ctx.clip();
+        ctx.drawImage(item.img, px + (boxW - dw) / 2, py + (boxH - dh) / 2, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#7a817c";
+        ctx.font = "23px 'Noto Sans TC', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("本項目未加入照片", px + boxW / 2, py + 102);
+        ctx.textAlign = "left";
+      }
+
+      y += 346;
+    }
+
+    ctx.fillStyle = "#d7a246";
+    drawRoundedRect(ctx, 138, 1460, 804, 34, 17);
+    ctx.fillStyle = "#173f36";
+    ctx.font = "800 18px 'Noto Sans TC', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("ROAD SAFETY CHALLENGE · STREET OBSERVATION", width / 2, 1484);
+    ctx.textAlign = "left";
+
+    downloadCanvasImage(
+      canvas,
+      `${userCode || "player"}_street_observation.png`,
+      setObservationImageUrl
+    );
+  };
+
+  const handleDownloadResult = async () => {
+    const demoLevels = [1, 2, 3];
+    const completedRecords = getUniqueRecords(records).filter((record) =>
+      demoLevels.includes(getRecordLevel(record))
+    );
+    const finalRecord = completedRecords.find(
+      (record) => getRecordLevel(record) === DEMO_END_LEVEL
+    );
+
+    const totalSeconds = Number(finalRecord?.total_seconds || totalElapsedTime || 0);
+    const onlineCountAtCompletion = Number(
+      finalRecord?.online_count_at_completion ?? onlineCount
+    );
+    const levelRows = demoLevels.map((level) => {
+      const record = completedRecords.find((item) => getRecordLevel(item) === level);
+      return {
+        level,
+        title: CHAPTERS[level]?.title || `第 ${level} 關`,
+        time: Number(record?.time_seconds || 0),
+        wrong: Boolean(record?.wrong),
+        attempts: Number(record?.attempt_count || (record?.wrong ? 2 : record ? 1 : 0)),
+        completed: Boolean(record),
+        concept: DEMO_KNOWLEDGE_POINTS[level] || ""
+      };
+    });
+
+    const completedCount = levelRows.filter((item) => item.completed).length;
+    const totalAttempts = levelRows.reduce((sum, item) => sum + Number(item.attempts || 0), 0);
+    const answerAccuracy = totalAttempts > 0
+      ? Math.round((completedCount / totalAttempts) * 100)
+      : 0;
+
+    const width = 1080;
+    const height = 1540;
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    const bg = ctx.createLinearGradient(0, 0, width, height);
+    bg.addColorStop(0, "#0f332e");
+    bg.addColorStop(1, "#061917");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = "#f4ead0";
+    drawRoundedRect(ctx, 62, 58, 956, 1424, 42);
+    ctx.fillStyle = "#fffaf0";
+    drawRoundedRect(ctx, 96, 92, 888, 1356, 30);
+
+    ctx.fillStyle = "#173f36";
+    ctx.font = "700 25px 'Noto Sans TC', sans-serif";
+    ctx.fillText("ROAD SAFETY CHALLENGE", 138, 160);
+    ctx.font = "900 56px 'Noto Sans TC', sans-serif";
+    ctx.fillText("闖關學習紀錄", 138, 230);
+    ctx.fillStyle = "#52655d";
+    ctx.font = "24px 'Noto Sans TC', sans-serif";
+    ctx.fillText(`${userName || userCode || "玩家"} 的交通安全學習成果`, 138, 276);
+
+    const stats = [
+      ["完賽名次", finalRank ? `第 ${finalRank} 名` : "--"],
+      ["總遊玩時間", formatTime(totalSeconds)],
+      ["答題正確率", `${answerAccuracy}%`]
+    ];
+    let statX = 138;
+    stats.forEach(([label, value], index) => {
+      ctx.fillStyle = index === 1 ? "#d7a246" : "#173f36";
+      drawRoundedRect(ctx, statX, 314, 248, 116, 22);
+      ctx.fillStyle = index === 1 ? "#173f36" : "#f7e7bd";
+      ctx.font = "700 20px 'Noto Sans TC', sans-serif";
+      ctx.fillText(label, statX + 24, 354);
+      ctx.font = "900 35px 'Noto Sans TC', sans-serif";
+      ctx.fillText(value, statX + 24, 404);
+      statX += 272;
+    });
+
+    ctx.fillStyle = "#52655d";
+    ctx.font = "21px 'Noto Sans TC', sans-serif";
+    ctx.fillText(`完成當下在線：${onlineCountAtCompletion} 人｜完賽玩家：${finalRankTotal} 人`, 138, 470);
+
+    ctx.fillStyle = "#173f36";
+    ctx.font = "900 32px 'Noto Sans TC', sans-serif";
+    ctx.fillText("三關闖關紀錄", 138, 528);
+
+    let y = 556;
+    levelRows.forEach((item) => {
+      ctx.fillStyle = "#f6f0e2";
+      drawRoundedRect(ctx, 138, y, 804, 112, 18);
+      ctx.fillStyle = "#173f36";
+      ctx.font = "900 24px 'Noto Sans TC', sans-serif";
+      const shortTitle = item.title.replace(/^第[一二三]關[｜|]\s*/, "");
+      drawWrappedText(ctx, `第${item.level}關｜${shortTitle}`, 166, y + 40, 510, 31, 2);
       ctx.fillStyle = "#52655d";
       ctx.font = "22px 'Noto Sans TC', sans-serif";
-      ctx.fillText(item.completed ? formatTime(item.time) : "--", 508, y + 48);
-      ctx.fillText(item.completed ? (item.wrong ? "曾答錯" : "首次答對") : "未完成", 690, y + 48);
-
-      const barWidth = item.completed ? Math.max(36, Math.round((item.time / maxTime) * 180)) : 0;
-      ctx.fillStyle = "#d7a246";
-      roundRect(182, y + 62, barWidth, 8, 4);
-
-      y += 92;
+      ctx.fillText(item.completed ? formatTime(item.time) : "--", 730, y + 42);
+      ctx.fillText(
+        item.completed ? (item.wrong ? `修正後答對 · ${item.attempts}次` : `首次答對 · ${item.attempts}次`) : "未完成",
+        166,
+        y + 88
+      );
+      y += 126;
     });
 
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 34px 'Noto Sans TC', sans-serif";
-    ctx.fillText("知識點摘要", 152, 1080);
+    ctx.font = "900 32px 'Noto Sans TC', sans-serif";
+    ctx.fillText("交通安全重點", 138, 980);
 
-    let ky = 1130;
+    y = 1020;
     levelRows.forEach((item) => {
-      ctx.fillStyle = item.completed ? "#173f36" : "#9b8b6a";
+      ctx.fillStyle = "#173f36";
       ctx.beginPath();
-      ctx.arc(172, ky - 8, 12, 0, Math.PI * 2);
+      ctx.arc(158, y - 7, 10, 0, Math.PI * 2);
       ctx.fill();
-
-      ctx.strokeStyle = "#f7e7bd";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(166, ky - 8);
-      ctx.lineTo(171, ky - 3);
-      ctx.lineTo(180, ky - 14);
-      ctx.stroke();
-
       ctx.fillStyle = "#36564d";
-      ctx.font = "21px 'Noto Sans TC', sans-serif";
-      wrapText(item.concept, 202, ky, 680, 30, 2);
-      ky += 74;
+      ctx.font = "24px 'Noto Sans TC', sans-serif";
+      y = drawWrappedText(ctx, item.concept, 184, y, 730, 34, 3) + 24;
     });
 
     ctx.fillStyle = "#d7a246";
-    roundRect(152, 1320, 776, 42, 21);
+    drawRoundedRect(ctx, 138, 1396, 804, 34, 17);
     ctx.fillStyle = "#173f36";
-    ctx.font = "bold 20px 'Noto Sans TC', sans-serif";
-    ctx.fillText("交通安全意識完成記錄", 410, 1348);
+    ctx.font = "800 18px 'Noto Sans TC', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("ROAD SAFETY CHALLENGE · LEARNING RECORD", width / 2, 1420);
+    ctx.textAlign = "left";
 
-    const dataUrl = canvas.toDataURL("image/png");
-    const fileName = `${userCode || "player"}_traffic_puzzle_report.png`;
-
-    setReportImageUrl(dataUrl);
-
-    const link = document.createElement("a");
-    link.download = fileName;
-    link.href = dataUrl;
-    link.click();
+    downloadCanvasImage(
+      canvas,
+      `${userCode || "player"}_learning_record.png`,
+      setReportImageUrl
+    );
   };
 
   const handleFinishChallenge = () => {
@@ -1721,6 +1796,7 @@ function App() {
     setShowNotebook(false);
     setNotebookPage(1);
     setReportImageUrl("");
+    setObservationImageUrl("");
   };
 
   const levelClasses = (level, unlocked) => {
@@ -1756,11 +1832,13 @@ function App() {
       ? notebookPagesForLayout.length - 1
       : notebookPagesForLayout.length - 2;
 
+    setNotebookTurnDirection("forward");
     setCurrentBookPage((prev) => Math.min(prev + step, maxPage));
   };
 
   const prevBookPage = () => {
     const step = isMobileLayout ? 1 : 2;
+    setNotebookTurnDirection("backward");
     setCurrentBookPage((prev) => Math.max(prev - step, 0));
   };
 
@@ -1770,6 +1848,7 @@ function App() {
     );
 
   const jumpToNotebookPage = (targetPage) => {
+    setNotebookTurnDirection(targetPage >= currentBookPage ? "forward" : "backward");
     if (!isMobileLayout) {
       setCurrentBookPage(targetPage);
       return;
@@ -1879,28 +1958,48 @@ function App() {
       );
     }
 
-    if (page.type === "blank") {
+    if (page.type === "learning") {
+      const note = NOTEBOOK_LEVEL_NOTES[page.level] || {
+        chapterLabel: `第 ${page.level} 關`,
+        titleLines: NOTEBOOK_TITLE_LINES[page.title] || [page.title],
+        content: []
+      };
+      const learningSections = Array.isArray(note.content)
+        ? note.content
+        : [{ title: "本關學習重點", text: String(note.content || "") }];
+      const isLearningUnlocked = getCompletedLevelSet().has(page.level);
+
       return (
         <div
-          className="field-book-page field-book-notes-page page-fade-slide"
-          style={{
-            ...basePageStyle,
-            display: "flex",
-            flexDirection: "column"
-          }}
+          className="field-book-page field-book-learning-page page-fade-slide"
+          style={basePageStyle}
         >
           {paperTexture}
           {spiralBinding}
-          <div className="field-book-notes-content">
-            <div className="field-book-notes-kicker">FIELD NOTES</div>
-            <h3>任務筆記</h3>
-            <p>這一頁留給你的觀察與發現。</p>
-            <div className="field-book-note-lines" aria-hidden="true">
-              {Array.from({ length: 7 }).map((_, index) => (
-                <span key={index} />
-              ))}
-            </div>
-            <div className="field-book-note-stamp" aria-hidden="true">ROAD SAFETY</div>
+          <div className="field-book-learning-page-content">
+            <div className="field-book-learning-page-kicker">LEARNING NOTES · CHAPTER {page.code}</div>
+            <h2>本關交通知識</h2>
+            {isLearningUnlocked ? (
+              <>
+                <p className="field-book-learning-page-intro">
+                  完成謎題後，再把這些重點記住，下一次走在街道上就能更快發現危險。
+                </p>
+                <div className="field-book-learning-page-sections">
+                  {learningSections.map((section, sectionIndex) => (
+                    <section className="field-book-learning-section" key={`${page.level}-page-learning-${sectionIndex}`}>
+                      <h4>{section.title}</h4>
+                      <p>{section.text}</p>
+                    </section>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="field-book-learning-locked">
+                <span className="field-book-learning-lock-icon"><UiIcon name="lock" size={26} /></span>
+                <strong>完成本關後解鎖</strong>
+                <p>先完成這一關的謎題，交通知識才會記錄到筆記本中。</p>
+              </div>
+            )}
           </div>
         </div>
       );
@@ -2071,18 +2170,6 @@ function App() {
                           )}
                         </div>
 
-                        <div className="field-book-learning-notes">
-                          <div className="field-book-learning-label">
-                            <span>LEARNING NOTES</span>
-                            <strong>本關交通知識</strong>
-                          </div>
-                          {(Array.isArray(note.content) ? note.content : [{ title: "本關學習重點", text: String(note.content || "") }]).map((section, sectionIndex) => (
-                            <section className="field-book-learning-section" key={`${level}-learning-${sectionIndex}`}>
-                              <h4>{section.title}</h4>
-                              <p>{section.text}</p>
-                            </section>
-                          ))}
-                        </div>
                       </article>
                     );
                   })
@@ -2319,38 +2406,9 @@ function App() {
             </div>
 
             <div className="prelude-actions">
-              {showPreludeComplete ? (
-                <>
-                  <div
-                    className="prelude-dev-note"
-                    style={{
-                      fontSize: "1.05rem",
-                      lineHeight: 1.8,
-                      padding: "16px 18px",
-                      borderRadius: "16px",
-                      background: "rgba(255,255,255,0.08)",
-                      border: "1px solid rgba(255,255,255,0.14)"
-                    }}
-                  >
-                    {PRELUDE_COMPLETE_MESSAGE}
-                  </div>
-                  <button
-                    className="glow-btn prelude-continue-btn"
-                    onClick={handleEnterMissionsAfterPrelude}
-                  >
-                    進入正式關卡
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button className="glow-btn prelude-continue-btn" onClick={handleFinishPrelude}>
-                    完成前導觀察
-                  </button>
-                  <div className="prelude-dev-note">
-                    勾選與照片皆非必填，不會影響後續正式闖關。
-                  </div>
-                </>
-              )}
+              <button className="glow-btn prelude-continue-btn" onClick={handleFinishPrelude}>
+                開始闖關
+              </button>
             </div>
           </section>
         </div>
@@ -2370,6 +2428,16 @@ function App() {
             <p className="level-select-subtitle">請選擇你要開啟的調查信件</p>
           </div>
 
+          {isCompletedViewer && (
+            <div className="completed-viewer-banner" role="status">
+              <UiIcon name="lock" size={19} />
+              <div>
+                <strong>此活動碼已完成全部任務</strong>
+                <span>為避免重複作答，三個關卡已鎖定。請開啟右上方「闖關紀錄」查看你的作答紀錄與交通知識。</span>
+              </div>
+            </div>
+          )}
+
           <div className="mission-files-grid">
             {CASE_FILES.map((file, index) => {
               const firstLevel = file.levels[0];
@@ -2385,11 +2453,12 @@ function App() {
                 completedLevelSet.has(level)
               );
 
-              // 已完成玩家仍可點進已解鎖卡片查看內容，只是作答區會鎖住。
-              const canEnterLevel = isUnlocked;
+              // 已完成玩家不可再次進入正式關卡，避免二次作答。
+              // 破關內容統一從「闖關紀錄」Notebook 查看。
+              const canEnterLevel = !isCompletedViewer && isUnlocked;
 
               const statusText = isCompletedViewer
-                ? (isUnlocked ? "僅查看紀錄" : "尚未解鎖")
+                ? "已完成・查看紀錄"
                 : isCompleted
                 ? "已完成"
                 : isUnlocked
@@ -2786,15 +2855,14 @@ function App() {
       {showFinalCompletion && (
         <div className="final-completion-screen">
           <section className="final-completion-card">
-            <div className="final-completion-kicker">MISSION COMPLETE</div>
+            <div className="final-completion-kicker">FINAL MISSION · 第四關</div>
             <div className="final-completion-mark"><UiIcon name="check" size={34} strokeWidth={1.8} /></div>
+            <div className="final-completion-step">第四關｜最後任務</div>
             <h1>CROSSWALK</h1>
-            <p className="final-completion-meaning">是「行人穿越道」的意思。</p>
+            <p className="final-completion-meaning">第三關解出的 CROSSWALK，就是「行人穿越道」。</p>
             <div className="final-completion-message">
-              恭喜完成所有關卡，請打開最後一包信封，裡頭是郵差老張想送你的謝禮與一段話！
-              <div style={{ marginTop: "12px", fontSize: "0.92em", opacity: 0.86 }}>
-                郵差老張給你的謝禮，和他的一段話
-              </div>
+              <strong>現在，請打開最後一包信封。</strong>
+              <p>你已完成前三關的道路安全調查。最後一包信封裡，是郵差老張想送給你的謝禮，以及他留給你的一段話。</p>
             </div>
             <button className="glow-btn final-completion-btn" onClick={handleOpenResultSummary}>
               我想查看闖關總結
@@ -2848,7 +2916,8 @@ function App() {
             </button>
 
             <section
-              className="field-notebook-left-page"
+              key={`notebook-left-${currentBookPage}`}
+              className={`field-notebook-left-page notebook-page-turn notebook-turn-${notebookTurnDirection}`}
               style={{
                 padding: 0,
                 background: "transparent",
@@ -2860,7 +2929,8 @@ function App() {
             </section>
 
             <section
-              className="field-notebook-right-page"
+              key={`notebook-right-${currentBookPage}`}
+              className={`field-notebook-right-page notebook-page-turn notebook-turn-${notebookTurnDirection}`}
               style={{
                 position: "relative",
                 padding: 0,
@@ -3184,23 +3254,22 @@ function App() {
                 width: "min(560px, 94vw)",
                 margin: "20px auto 0",
                 display: "grid",
+                justifyItems: "center",
                 gap: "12px"
               }}
             >
               <button
-                className="glow-btn"
-                onClick={handleDownloadResult}
-                style={{
-                  borderRadius: "18px",
-                  background: "linear-gradient(135deg, #123b34, #1f5a4e)",
-                  color: "#f7e7bd",
-                  border: "1px solid rgba(247,231,189,0.35)",
-                  padding: "16px 20px",
-                  fontWeight: 900,
-                  letterSpacing: "0.06em"
-                }}
+                className="glow-btn result-download-btn"
+                onClick={handleDownloadObservation}
               >
-                儲存闖關記錄表
+                儲存今日街道觀察
+              </button>
+
+              <button
+                className="glow-btn result-download-btn"
+                onClick={handleDownloadResult}
+              >
+                儲存闖關學習紀錄
               </button>
 
               <button className="back-cancel-btn" onClick={handleFinishChallenge}>
@@ -3208,28 +3277,23 @@ function App() {
               </button>
             </div>
 
-            {reportImageUrl && (
-              <div
-                style={{
-                  width: "min(94vw, 460px)",
-                  margin: "22px auto 0",
-                  textAlign: "center",
-                  color: "#f4efe3"
-                }}
-              >
-                <p style={{ margin: "0 0 12px", fontWeight: 800, lineHeight: 1.6 }}>
-                  圖片已生成。手機可長按下方圖片儲存，電腦可直接下載 PNG。
-                </p>
-                <img
-                  src={reportImageUrl}
-                  alt="闖關記錄表"
-                  style={{
-                    width: "100%",
-                    borderRadius: "18px",
-                    boxShadow: "0 18px 50px rgba(0,0,0,0.42)",
-                    border: "1px solid rgba(255,255,255,0.18)"
-                  }}
-                />
+            {(observationImageUrl || reportImageUrl) && (
+              <div className="result-download-previews">
+                <p>圖片已生成。手機可長按圖片儲存，電腦會直接下載 PNG。</p>
+
+                {observationImageUrl && (
+                  <div className="result-download-preview-card">
+                    <strong>今日的街道觀察</strong>
+                    <img src={observationImageUrl} alt="今日的街道觀察" />
+                  </div>
+                )}
+
+                {reportImageUrl && (
+                  <div className="result-download-preview-card">
+                    <strong>闖關學習紀錄</strong>
+                    <img src={reportImageUrl} alt="闖關學習紀錄" />
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -5896,3 +5896,679 @@ select {
   }
 }
 .prelude-choice-placeholder { cursor: pointer; }
+
+/* ================================================================
+   2026-11-29 — Mission card compact mobile spacing pass
+   Remove the legacy oversized bottom padding and keep all 3 missions
+   visually full without leaving a large dead area under the last line.
+   ================================================================ */
+@media (max-width: 768px) {
+  .card.mission-style-card .physical-task-panel,
+  .physical-task-panel {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 20px 18px 22px !important;
+    margin-top: 2px !important;
+  }
+
+  .card.mission-style-card .physical-task-heading {
+    margin-bottom: 12px !important;
+  }
+
+  .card.mission-style-card .physical-task-heading-line {
+    margin-top: 11px !important;
+  }
+
+  .card.mission-style-card .physical-task-copy {
+    line-height: 1.82 !important;
+  }
+
+  .card.mission-style-card .physical-task-copy p {
+    margin-bottom: 10px !important;
+  }
+
+  .card.mission-style-card .physical-task-copy p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .card.mission-style-card .input-area {
+    margin-top: 11px !important;
+    gap: 11px !important;
+  }
+
+  .card.mission-style-card input {
+    min-height: 60px !important;
+    padding: 15px 16px !important;
+    font-size: 16.5px !important;
+  }
+
+  .card.mission-style-card .glow-btn,
+  .card.mission-style-card .back-page-btn {
+    min-height: 56px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .card.mission-style-card .physical-task-panel,
+  .physical-task-panel {
+    padding: 18px 16px 20px !important;
+  }
+
+  .card.mission-style-card .input-area {
+    margin-top: 10px !important;
+  }
+}
+
+/* ================================================================
+   1129 NOTEBOOK HORIZONTAL PAGE TURN + RETURN MODAL ALIGNMENT
+   - Notebook uses page spreads instead of vertical scrolling.
+   - Left page = play record, right page = learning notes.
+   - Mobile advances one page at a time horizontally.
+   ================================================================ */
+
+/* Return confirmation: true optical centering */
+.overlay .transition-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.overlay .transition-card .modal-heading {
+  width: 100%;
+  margin: 0 0 14px !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.overlay .transition-card .transition-text {
+  width: 100%;
+  min-height: 0 !important;
+  margin: 0 0 22px !important;
+  color: #5a4939 !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  text-align: center !important;
+}
+
+.overlay .transition-card .modal-action-row {
+  width: min(100%, 330px);
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  margin: 0 auto !important;
+}
+
+.overlay .transition-card .modal-action-row .back-cancel-btn,
+.overlay .transition-card .modal-action-row .glow-btn {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 58px;
+  margin: 0 !important;
+}
+
+/* A notebook spread is fixed like a real book: never vertically scroll the paper. */
+.field-notebook-overlay {
+  overflow: hidden !important;
+}
+
+.field-notebook-book {
+  overflow: visible !important;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+.field-notebook-left-page,
+.field-notebook-right-page {
+  min-width: 0;
+  overflow: visible !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.field-book-page,
+.field-book-record-page,
+.field-book-learning-page {
+  max-height: none !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+/* Record stays on the left page; educational content lives on the right page. */
+.field-book-record-page {
+  padding-bottom: 84px !important;
+}
+
+.field-book-learning-page {
+  padding-bottom: 78px !important;
+}
+
+.field-book-learning-page-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.field-book-learning-page-kicker {
+  color: #8a672f;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  margin-bottom: 6px;
+}
+
+.field-book-learning-page-content > h2 {
+  margin: 0 0 8px;
+  color: #173d35;
+  font-size: clamp(24px, 2.4vw, 31px);
+  line-height: 1.2;
+}
+
+.field-book-learning-page-intro {
+  margin: 0 0 14px;
+  color: #557067;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.field-book-learning-page-sections {
+  display: grid;
+  gap: 9px;
+  min-height: 0;
+}
+
+.field-book-learning-page .field-book-learning-section {
+  margin: 0;
+  padding-left: 10px;
+}
+
+.field-book-learning-page .field-book-learning-section h4 {
+  margin: 0 0 3px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.field-book-learning-page .field-book-learning-section p {
+  margin: 0;
+  font-size: 12.4px;
+  line-height: 1.58;
+}
+
+/* Page-turn feedback: horizontal, with a subtle paper rotation. */
+.notebook-page-turn {
+  will-change: transform, opacity, filter;
+}
+
+.notebook-turn-forward {
+  transform-origin: left center;
+  animation: notebookTurnForward 420ms cubic-bezier(0.2, 0.72, 0.18, 1) both;
+}
+
+.notebook-turn-backward {
+  transform-origin: right center;
+  animation: notebookTurnBackward 420ms cubic-bezier(0.2, 0.72, 0.18, 1) both;
+}
+
+@keyframes notebookTurnForward {
+  0% {
+    opacity: 0.2;
+    transform: translateX(34px) rotateY(-11deg) scale(0.985);
+    filter: brightness(0.9);
+  }
+  55% {
+    opacity: 0.92;
+    transform: translateX(6px) rotateY(-2deg) scale(0.997);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes notebookTurnBackward {
+  0% {
+    opacity: 0.2;
+    transform: translateX(-34px) rotateY(11deg) scale(0.985);
+    filter: brightness(0.9);
+  }
+  55% {
+    opacity: 0.92;
+    transform: translateX(-6px) rotateY(2deg) scale(0.997);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .overlay .transition-card {
+    width: min(92vw, 430px) !important;
+    padding: 28px 24px 26px !important;
+  }
+
+  .overlay .transition-card .modal-heading {
+    font-size: 28px !important;
+  }
+
+  .field-notebook-book {
+    perspective: 1200px;
+  }
+
+  .field-book-record-page,
+  .field-book-learning-page {
+    padding-bottom: 76px !important;
+  }
+
+  .field-book-learning-page-kicker {
+    font-size: 10.5px;
+  }
+
+  .field-book-learning-page-content > h2 {
+    font-size: 24px;
+  }
+
+  .field-book-learning-page-intro {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .field-book-learning-page-sections {
+    gap: 7px;
+  }
+
+  .field-book-learning-page .field-book-learning-section {
+    padding-left: 8px;
+  }
+
+  .field-book-learning-page .field-book-learning-section h4 {
+    font-size: 12.4px;
+    line-height: 1.35;
+  }
+
+  .field-book-learning-page .field-book-learning-section p {
+    font-size: 11.5px;
+    line-height: 1.48;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook-turn-forward,
+  .notebook-turn-backward {
+    animation: none !important;
+  }
+}
+
+
+/* ================================================================
+   NOTEBOOK LEARNING LOCK + CONCISE KNOWLEDGE
+   2026-11-29: knowledge appears only after the level is completed.
+   ================================================================ */
+.field-book-learning-page-intro {
+  color: #66736e !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+  margin-bottom: 16px !important;
+}
+
+.field-book-learning-page-sections {
+  gap: 14px !important;
+}
+
+.field-book-learning-page .field-book-learning-section {
+  padding-left: 12px !important;
+}
+
+.field-book-learning-page .field-book-learning-section h4 {
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  margin-bottom: 5px !important;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-wrap: pretty;
+}
+
+.field-book-learning-page .field-book-learning-section p {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: #36564d !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.field-book-learning-locked {
+  flex: 1;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  color: #50645e;
+}
+
+.field-book-learning-lock-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: #8a672f;
+  background: rgba(138, 103, 47, 0.09);
+  border: 1px solid rgba(138, 103, 47, 0.2);
+}
+
+.field-book-learning-locked strong {
+  font-size: 20px;
+  line-height: 1.4;
+  color: #25483e;
+  margin-bottom: 8px;
+}
+
+.field-book-learning-locked p {
+  max-width: 320px;
+  margin: 0;
+  color: #6c7773;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .field-book-learning-page-content > h2 {
+    font-size: 27px !important;
+  }
+
+  .field-book-learning-page-intro {
+    font-size: 15px !important;
+  }
+
+  .field-book-learning-page .field-book-learning-section h4 {
+    font-size: 17px !important;
+  }
+
+  .field-book-learning-page .field-book-learning-section p {
+    font-size: 15.5px !important;
+    line-height: 1.72 !important;
+  }
+
+  .field-book-learning-page-sections {
+    gap: 15px !important;
+  }
+}
+
+/* ================================================================
+   1129 Completion / result / completed-viewer fixes
+   ================================================================ */
+
+/* 完賽後 Mission File：三關全部鎖定，引導玩家查看 Notebook */
+.completed-viewer-banner {
+  width: min(760px, calc(100% - 24px));
+  margin: 18px auto 24px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(240, 199, 104, 0.34);
+  background: linear-gradient(135deg, rgba(240,199,104,0.12), rgba(8,49,42,0.58));
+  color: #f6e7b8;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+}
+.completed-viewer-banner svg { flex: 0 0 auto; margin-top: 2px; }
+.completed-viewer-banner div { display: grid; gap: 4px; min-width: 0; }
+.completed-viewer-banner strong { font-size: 1rem; }
+.completed-viewer-banner span { color: rgba(239,248,244,0.78); line-height: 1.65; font-size: .92rem; }
+
+/* 完成頁就是第四關／最後任務，永遠保持正常寬度，不受舊手機規則擠壓 */
+.final-completion-screen {
+  width: 100vw !important;
+  min-height: 100dvh !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.final-completion-card {
+  width: min(560px, 100%) !important;
+  max-width: 560px !important;
+  min-width: 0 !important;
+  margin: auto !important;
+  padding: clamp(28px, 6vw, 46px) clamp(20px, 5vw, 38px) !important;
+  box-sizing: border-box !important;
+}
+.final-completion-step {
+  margin: 6px 0 12px;
+  color: #f0d58a;
+  font-size: clamp(1rem, 3.8vw, 1.15rem);
+  font-weight: 900;
+  letter-spacing: .05em;
+}
+.final-completion-card h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.4rem, 11vw, 4rem) !important;
+  line-height: 1 !important;
+}
+.final-completion-message {
+  text-align: left;
+  padding: 18px 20px !important;
+}
+.final-completion-message strong {
+  display: block;
+  color: #f7e7bd;
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+.final-completion-message p {
+  margin: 0;
+  color: rgba(246,255,251,.84);
+  line-height: 1.75;
+}
+.final-completion-btn { margin-inline: auto !important; }
+
+/* 成果頁底部操作一定置中 */
+.result-actions {
+  width: min(560px, calc(100% - 28px)) !important;
+  max-width: 560px !important;
+  margin: 22px auto 0 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  justify-items: center !important;
+  place-items: center !important;
+}
+.result-actions > button {
+  width: 100% !important;
+  max-width: 560px !important;
+  margin-inline: auto !important;
+}
+
+@media (max-width: 640px) {
+  .completed-viewer-banner {
+    width: calc(100% - 28px);
+    margin-top: 14px;
+    padding: 14px 15px;
+  }
+  .final-completion-screen {
+    align-items: center !important;
+    place-items: center !important;
+  }
+  .final-completion-card {
+    width: min(100%, 520px) !important;
+    margin: auto !important;
+  }
+  .result-actions {
+    width: calc(100% - 28px) !important;
+  }
+}
+
+/* ================================================================
+   Two-image result export — 1129
+   ================================================================ */
+.result-download-btn {
+  width: 100% !important;
+  max-width: 560px !important;
+  min-height: 58px;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #123b34, #1f5a4e) !important;
+  color: #f7e7bd !important;
+  border: 1px solid rgba(247,231,189,0.35) !important;
+  padding: 16px 20px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.result-download-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px rgba(0,0,0,.18);
+}
+.result-download-btn:active {
+  transform: translateY(2px) scale(.985);
+  filter: brightness(.96);
+}
+.result-download-previews {
+  width: min(94vw, 520px);
+  margin: 24px auto 0;
+  color: #f4efe3;
+  text-align: center;
+  display: grid;
+  gap: 16px;
+}
+.result-download-previews > p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.65;
+  color: rgba(244,239,227,.78);
+}
+.result-download-preview-card {
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 20px;
+  background: rgba(255,255,255,.055);
+}
+.result-download-preview-card > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #f7e7bd;
+  font-size: 1.04rem;
+}
+.result-download-preview-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.34);
+}
+
+
+/* ================================================================
+   Final mission portal hard fix — 1129
+   真正脫離第三關 transformed parent，固定滿版顯示
+   ================================================================ */
+.final-completion-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(216,160,71,.2), transparent 34%),
+    linear-gradient(180deg, rgba(2,18,16,.96), rgba(2,12,12,.985)) !important;
+  backdrop-filter: blur(10px);
+}
+
+.final-completion-card {
+  position: relative !important;
+  flex: 0 1 560px !important;
+  width: min(560px, 100%) !important;
+  max-width: 560px !important;
+  min-width: 0 !important;
+  margin: auto !important;
+  padding: clamp(28px, 6vw, 46px) clamp(22px, 6vw, 40px) !important;
+  border-radius: 30px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.final-completion-card h1 {
+  display: block !important;
+  width: 100% !important;
+  margin: 8px auto 0 !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  font-size: clamp(2.15rem, 10vw, 4rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: .035em !important;
+  text-align: center !important;
+}
+
+.final-completion-meaning {
+  max-width: 430px !important;
+  margin: 12px auto 24px !important;
+  font-size: clamp(1rem, 4vw, 1.15rem) !important;
+  line-height: 1.65 !important;
+  text-align: center !important;
+}
+
+.final-completion-message {
+  width: 100% !important;
+  max-width: 440px !important;
+  margin: 0 auto 24px !important;
+  padding: 18px 20px !important;
+  box-sizing: border-box !important;
+}
+
+.final-completion-btn {
+  display: block !important;
+  width: min(100%, 360px) !important;
+  max-width: 360px !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 430px) {
+  .final-completion-screen {
+    align-items: center !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .final-completion-card {
+    width: 100% !important;
+    padding: 26px 20px 24px !important;
+    border-radius: 26px !important;
+  }
+
+  .final-completion-kicker {
+    font-size: 11px !important;
+  }
+
+  .final-completion-mark {
+    width: 70px !important;
+    height: 70px !important;
+    margin: 20px auto 16px !important;
+  }
+
+  .final-completion-card h1 {
+    font-size: clamp(2.05rem, 10.4vw, 3.15rem) !important;
+  }
+}

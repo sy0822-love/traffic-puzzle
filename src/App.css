@@ -7051,3 +7051,238 @@ select {
     line-height: 1.7;
   }
 }
+
+/* ================================================================
+   2026-11-30 — Profile compact mobile + TOC clipping + iOS save flow
+   ================================================================ */
+
+/* Notebook TOC: bring titles closer to 01/02/03 and preserve the full text. */
+@media (max-width: 768px) {
+  .field-book-toc-item {
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    column-gap: 8px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    overflow: visible !important;
+  }
+
+  .field-book-toc-code {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+  }
+
+  .field-book-toc-item .field-book-toc-title {
+    width: auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    font-size: 15px !important;
+    line-height: 1.36 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .field-book-toc-item {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    column-gap: 7px !important;
+    padding-left: 10px !important;
+    padding-right: 9px !important;
+  }
+
+  .field-book-toc-code {
+    flex-basis: 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    font-size: 19px !important;
+  }
+
+  .field-book-toc-item .field-book-toc-title {
+    font-size: 14.2px !important;
+    line-height: 1.34 !important;
+  }
+}
+
+/* Player profile: denser mobile layout so the whole setup feels like one compact card. */
+@media (max-width: 520px) {
+  .main-container.profile-setup-mode {
+    padding: 8px 12px 14px !important;
+  }
+
+  .player-profile-screen {
+    padding: 4px 0 12px !important;
+  }
+
+  .player-profile-panel {
+    width: min(100%, 430px) !important;
+    padding: 18px 16px 17px !important;
+    border-radius: 24px !important;
+  }
+
+  .player-profile-kicker {
+    min-height: 30px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+  }
+
+  .player-profile-title {
+    margin: 13px 0 7px !important;
+    font-size: clamp(24px, 6.8vw, 30px) !important;
+    line-height: 1.16 !important;
+  }
+
+  .player-profile-desc {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .player-avatar-grid {
+    gap: 8px !important;
+    margin: 15px 0 16px !important;
+  }
+
+  .player-avatar-option {
+    padding: 5px !important;
+    border-radius: 17px !important;
+  }
+
+  .player-avatar-option img {
+    border-radius: 13px !important;
+  }
+
+  .player-avatar-check {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  .player-name-field {
+    gap: 6px !important;
+    font-size: 13px !important;
+  }
+
+  .player-name-field input {
+    min-height: 50px !important;
+    padding: 10px 48px 10px 14px !important;
+    border-radius: 14px !important;
+    font-size: 15px !important;
+  }
+
+  .player-name-field small {
+    bottom: 16px !important;
+  }
+
+  .player-profile-preview {
+    gap: 10px !important;
+    margin: 12px 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 15px !important;
+  }
+
+  .player-profile-preview img {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .player-profile-preview strong {
+    font-size: 16px !important;
+  }
+
+  .player-profile-start {
+    min-height: 52px !important;
+    border-radius: 15px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* iOS save helper: show the generated image directly instead of hiding it in Downloads. */
+.image-save-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(1, 16, 14, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.image-save-card {
+  width: min(460px, 100%);
+  max-height: min(88svh, 760px);
+  overflow-y: auto;
+  padding: 22px;
+  border-radius: 26px;
+  background: #f5edd9;
+  color: #153d35;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+  text-align: center;
+}
+
+.image-save-kicker {
+  color: #9c6e2e;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.image-save-card h3 {
+  margin: 8px 0 8px;
+  font-size: 24px;
+}
+
+.image-save-card p {
+  margin: 0 auto 14px;
+  max-width: 360px;
+  color: #65716b;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.image-save-preview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 52svh;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(24, 48, 42, 0.13);
+  -webkit-touch-callout: default;
+  user-select: auto;
+}
+
+.image-save-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.image-save-actions .glow-btn,
+.image-save-actions .back-cancel-btn {
+  width: 100%;
+  max-width: none;
+}
+
+@media (max-width: 520px) {
+  .image-save-overlay {
+    padding: 12px;
+  }
+
+  .image-save-card {
+    padding: 17px 14px 15px;
+    border-radius: 22px;
+  }
+
+  .image-save-card h3 {
+    font-size: 21px;
+  }
+
+  .image-save-preview {
+    max-height: 48svh;
+  }
+}

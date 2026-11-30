@@ -742,6 +742,7 @@ function App() {
   const [finalRankTotal, setFinalRankTotal] = useState(0);
   const [reportImageUrl, setReportImageUrl] = useState("");
   const [observationImageUrl, setObservationImageUrl] = useState("");
+  const [imageSavePrompt, setImageSavePrompt] = useState(null);
 
   const [onlineCount, setOnlineCount] = useState(0);
   const [visibleLevelCount, setVisibleLevelCount] = useState(0);
@@ -1717,9 +1718,51 @@ function App() {
     };
   };
 
-  const downloadCanvasImage = (canvas, fileName, previewSetter) => {
+  const dataUrlToFile = (dataUrl, fileName) => {
+    const [header, payload] = dataUrl.split(",");
+    const mime = header.match(/data:(.*?);base64/)?.[1] || "image/png";
+    const binary = atob(payload);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new File([bytes], fileName, { type: mime });
+  };
+
+  const shareGeneratedImage = async (prompt = imageSavePrompt) => {
+    if (!prompt?.dataUrl) return;
+    try {
+      const file = dataUrlToFile(prompt.dataUrl, prompt.fileName);
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: prompt.title || "道安步謎路成果",
+        });
+        return;
+      }
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+      console.warn("系統分享失敗，改用圖片預覽儲存。", error);
+    }
+  };
+
+  const downloadCanvasImage = (canvas, fileName, previewSetter, title) => {
     const dataUrl = canvas.toDataURL("image/png");
     previewSetter(dataUrl);
+
+    const isAppleMobile =
+      /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isAppleMobile) {
+      setImageSavePrompt({
+        dataUrl,
+        fileName,
+        title: title || "道安步謎路成果",
+      });
+      return;
+    }
+
     const link = document.createElement("a");
     link.download = fileName;
     link.href = dataUrl;
@@ -1885,7 +1928,8 @@ function App() {
     downloadCanvasImage(
       canvas,
       `${userCode || "player"}_street_observation.png`,
-      setObservationImageUrl
+      setObservationImageUrl,
+      "今日的街道觀察"
     );
   };
 
@@ -2044,7 +2088,8 @@ function App() {
     downloadCanvasImage(
       canvas,
       `${userCode || "player"}_learning_record.png`,
-      setReportImageUrl
+      setReportImageUrl,
+      "闖關學習紀錄"
     );
   };
 
@@ -3597,6 +3642,40 @@ function App() {
                 已結束挑戰
               </button>
             </div>
+
+            {imageSavePrompt && (
+              <div className="image-save-overlay" role="dialog" aria-modal="true" aria-label="儲存圖片">
+                <div className="image-save-card">
+                  <div className="image-save-kicker">IMAGE READY</div>
+                  <h3>{imageSavePrompt.title}</h3>
+                  <p>
+                    圖片已準備好。請點下方按鈕開啟 iPhone 分享選單；
+                    如果沒有看到「儲存影像」，也可以直接長按圖片儲存到照片。
+                  </p>
+                  <img
+                    src={imageSavePrompt.dataUrl}
+                    alt={imageSavePrompt.title}
+                    className="image-save-preview"
+                  />
+                  <div className="image-save-actions">
+                    <button
+                      type="button"
+                      className="glow-btn"
+                      onClick={() => shareGeneratedImage(imageSavePrompt)}
+                    >
+                      開啟 iPhone 分享選單
+                    </button>
+                    <button
+                      type="button"
+                      className="back-cancel-btn"
+                      onClick={() => setImageSavePrompt(null)}
+                    >
+                      關閉
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {(observationImageUrl || reportImageUrl) && (
               <div className="result-download-previews">

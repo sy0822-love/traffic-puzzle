@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 // ===== Firebase 設定 =====
 import { db, rtdb } from './firebase';
 // ===== Firestore（紀錄作答）=====
@@ -93,123 +94,277 @@ const deletePreludePhotoFromDevice = async (sessionId, blockId) => {
 
   database.close();
 };
+const DEV_ACCESS_CODE = "DEVPLAY1";
+const DEV_PROFILE_NAME_KEY = "trafficPuzzleDevProfileName";
+const DEV_PROFILE_AVATAR_KEY = "trafficPuzzleDevAvatarSeed";
+
 const ALLOWED_ACCESS_CODES = {
-  KWA1116: {
+  "KWA1116": {
     userName: "KWA1116 玩家",
     userCode: "KWA1116"
   },
-  WSN1208: {
+  "WSN1208": {
     userName: "WSN1208 玩家",
     userCode: "WSN1208"
   },
-  TEST0706: {
-    userName: "TEST0706 測試玩家",
-    userCode: "TEST0706"
-  },
-  DEMOJUDGE: {
+  "DEMOJUDGE": {
     userName: "評審 Demo 玩家",
     userCode: "DEMOJUDGE"
   },
-  TRAFFIC09161: {
-    userName: "TRAFFIC09161 測試玩家",
-    userCode: "TRAFFIC09161"
+  "DEVPLAY1": {
+    userName: "開發測試玩家",
+    userCode: "DEVPLAY1"
   },
-  TRAFFIC09162: {
-    userName: "TRAFFIC09162 測試玩家",
-    userCode: "TRAFFIC09162"
-  },
-  TRAFFIC0919: {
-    userName: "TRAFFIC0919 測試玩家",
-    userCode: "TRAFFIC0919"
-  },
-  X7K4M2Q9: {
+  "V5XPZGSX": {
     userName: "測試玩家 01",
-    userCode: "X7K4M2Q9"
+    userCode: "V5XPZGSX"
   },
-  P3N8V5R1: {
+  "C9FYU3VF": {
     userName: "測試玩家 02",
-    userCode: "P3N8V5R1"
+    userCode: "C9FYU3VF"
   },
-  T6B2Y9L4: {
+  "4T7QZZ4X": {
     userName: "測試玩家 03",
-    userCode: "T6B2Y9L4"
+    userCode: "4T7QZZ4X"
   },
-  H9Q5C7W2: {
+  "PQQNS9Q8": {
     userName: "測試玩家 04",
-    userCode: "H9Q5C7W2"
+    userCode: "PQQNS9Q8"
   },
-  M4Z8K1P6: {
+  "HSX344YM": {
     userName: "測試玩家 05",
-    userCode: "M4Z8K1P6"
+    userCode: "HSX344YM"
   },
-  R2F7N9X3: {
+  "PDHA5BGZ": {
     userName: "測試玩家 06",
-    userCode: "R2F7N9X3"
+    userCode: "PDHA5BGZ"
   },
-  V8D3L6Q1: {
+  "VSHSCXTK": {
     userName: "測試玩家 07",
-    userCode: "V8D3L6Q1"
+    userCode: "VSHSCXTK"
   },
-  C5T9M2H7: {
+  "UGSV4CBS": {
     userName: "測試玩家 08",
-    userCode: "C5T9M2H7"
+    userCode: "UGSV4CBS"
   },
-  Y1P6R4K8: {
+  "92PBRYDS": {
     userName: "測試玩家 09",
-    userCode: "Y1P6R4K8"
+    userCode: "92PBRYDS"
   },
-  B7W2N5Z9: {
+  "FP7PEYZT": {
     userName: "測試玩家 10",
-    userCode: "B7W2N5Z9"
+    userCode: "FP7PEYZT"
   },
-  Q4H8V1C6: {
+  "AEUPHP4Q": {
     userName: "測試玩家 11",
-    userCode: "Q4H8V1C6"
+    userCode: "AEUPHP4Q"
   },
-  L9M3X7T2: {
+  "JNGA56WT": {
     userName: "測試玩家 12",
-    userCode: "L9M3X7T2"
+    userCode: "JNGA56WT"
   },
-  K2R6P8D4: {
+  "FF3N6W6L": {
     userName: "測試玩家 13",
-    userCode: "K2R6P8D4"
+    userCode: "FF3N6W6L"
   },
-  N5C1Y9W7: {
+  "RY3A4JYH": {
     userName: "測試玩家 14",
-    userCode: "N5C1Y9W7"
+    userCode: "RY3A4JYH"
   },
-  F8Q4L2V6: {
+  "WHQEM69Z": {
     userName: "測試玩家 15",
-    userCode: "F8Q4L2V6"
+    userCode: "WHQEM69Z"
   },
-  Z3T7H5M1: {
+  "TMQ5HQVU": {
     userName: "測試玩家 16",
-    userCode: "Z3T7H5M1"
+    userCode: "TMQ5HQVU"
   },
-  W6P2K9R4: {
+  "AGKZG6CK": {
     userName: "測試玩家 17",
-    userCode: "W6P2K9R4"
+    userCode: "AGKZG6CK"
   },
-  D1V8N3Q7: {
+  "6GHKLNHA": {
     userName: "測試玩家 18",
-    userCode: "D1V8N3Q7"
+    userCode: "6GHKLNHA"
   },
-  J7M4C9X2: {
+  "BZKXKT9D": {
     userName: "測試玩家 19",
-    userCode: "J7M4C9X2"
+    userCode: "BZKXKT9D"
   },
-  G2Y6T8P5: {
+  "9PTX6Y85": {
     userName: "測試玩家 20",
-    userCode: "G2Y6T8P5"
+    userCode: "9PTX6Y85"
+  },
+  "SYYCK5R5": {
+    userName: "測試玩家 21",
+    userCode: "SYYCK5R5"
+  },
+  "NBNLQ2WJ": {
+    userName: "測試玩家 22",
+    userCode: "NBNLQ2WJ"
+  },
+  "JQZ6BJ26": {
+    userName: "測試玩家 23",
+    userCode: "JQZ6BJ26"
+  },
+  "YFZ5U7CZ": {
+    userName: "測試玩家 24",
+    userCode: "YFZ5U7CZ"
+  },
+  "4QJTW9V7": {
+    userName: "測試玩家 25",
+    userCode: "4QJTW9V7"
+  },
+  "VW25SAZP": {
+    userName: "測試玩家 26",
+    userCode: "VW25SAZP"
+  },
+  "WXB7L8E2": {
+    userName: "測試玩家 27",
+    userCode: "WXB7L8E2"
+  },
+  "6R3Q5D9G": {
+    userName: "測試玩家 28",
+    userCode: "6R3Q5D9G"
+  },
+  "BHRTSLDL": {
+    userName: "測試玩家 29",
+    userCode: "BHRTSLDL"
+  },
+  "3H8DK25X": {
+    userName: "測試玩家 30",
+    userCode: "3H8DK25X"
+  },
+  "BWTXGKB3": {
+    userName: "測試玩家 31",
+    userCode: "BWTXGKB3"
+  },
+  "Z68E9WQN": {
+    userName: "測試玩家 32",
+    userCode: "Z68E9WQN"
+  },
+  "FQVLBPQR": {
+    userName: "測試玩家 33",
+    userCode: "FQVLBPQR"
+  },
+  "TT8JZZ74": {
+    userName: "測試玩家 34",
+    userCode: "TT8JZZ74"
+  },
+  "FGBDPRCE": {
+    userName: "測試玩家 35",
+    userCode: "FGBDPRCE"
+  },
+  "J88UF6TP": {
+    userName: "測試玩家 36",
+    userCode: "J88UF6TP"
+  },
+  "38VNNLVR": {
+    userName: "測試玩家 37",
+    userCode: "38VNNLVR"
+  },
+  "LGWR7P9A": {
+    userName: "測試玩家 38",
+    userCode: "LGWR7P9A"
+  },
+  "U96ELPJB": {
+    userName: "測試玩家 39",
+    userCode: "U96ELPJB"
+  },
+  "M9F66HKA": {
+    userName: "測試玩家 40",
+    userCode: "M9F66HKA"
+  },
+  "T4S4LVDR": {
+    userName: "測試玩家 41",
+    userCode: "T4S4LVDR"
+  },
+  "7MH73RMY": {
+    userName: "測試玩家 42",
+    userCode: "7MH73RMY"
+  },
+  "QJRSVSGX": {
+    userName: "測試玩家 43",
+    userCode: "QJRSVSGX"
+  },
+  "GPDQHFG9": {
+    userName: "測試玩家 44",
+    userCode: "GPDQHFG9"
+  },
+  "2E4BG5QJ": {
+    userName: "測試玩家 45",
+    userCode: "2E4BG5QJ"
+  },
+  "5S9C4DRC": {
+    userName: "測試玩家 46",
+    userCode: "5S9C4DRC"
+  },
+  "47NBDZAL": {
+    userName: "測試玩家 47",
+    userCode: "47NBDZAL"
+  },
+  "8AKYBWFV": {
+    userName: "測試玩家 48",
+    userCode: "8AKYBWFV"
+  },
+  "NK88XH3K": {
+    userName: "測試玩家 49",
+    userCode: "NK88XH3K"
   }
 };
 
 const TEST_ACCESS_CODES = new Set([
-  "X7K4M2Q9", "P3N8V5R1", "T6B2Y9L4", "H9Q5C7W2", "M4Z8K1P6",
-  "R2F7N9X3", "V8D3L6Q1", "C5T9M2H7", "Y1P6R4K8", "B7W2N5Z9",
-  "Q4H8V1C6", "L9M3X7T2", "K2R6P8D4", "N5C1Y9W7", "F8Q4L2V6",
-  "Z3T7H5M1", "W6P2K9R4", "D1V8N3Q7", "J7M4C9X2", "G2Y6T8P5"
+  "V5XPZGSX",
+  "C9FYU3VF",
+  "4T7QZZ4X",
+  "PQQNS9Q8",
+  "HSX344YM",
+  "PDHA5BGZ",
+  "VSHSCXTK",
+  "UGSV4CBS",
+  "92PBRYDS",
+  "FP7PEYZT",
+  "AEUPHP4Q",
+  "JNGA56WT",
+  "FF3N6W6L",
+  "RY3A4JYH",
+  "WHQEM69Z",
+  "TMQ5HQVU",
+  "AGKZG6CK",
+  "6GHKLNHA",
+  "BZKXKT9D",
+  "9PTX6Y85",
+  "SYYCK5R5",
+  "NBNLQ2WJ",
+  "JQZ6BJ26",
+  "YFZ5U7CZ",
+  "4QJTW9V7",
+  "VW25SAZP",
+  "WXB7L8E2",
+  "6R3Q5D9G",
+  "BHRTSLDL",
+  "3H8DK25X",
+  "BWTXGKB3",
+  "Z68E9WQN",
+  "FQVLBPQR",
+  "TT8JZZ74",
+  "FGBDPRCE",
+  "J88UF6TP",
+  "38VNNLVR",
+  "LGWR7P9A",
+  "U96ELPJB",
+  "M9F66HKA",
+  "T4S4LVDR",
+  "7MH73RMY",
+  "QJRSVSGX",
+  "GPDQHFG9",
+  "2E4BG5QJ",
+  "5S9C4DRC",
+  "47NBDZAL",
+  "8AKYBWFV",
+  "NK88XH3K"
 ]);
+
 
 const LETTER_CONTENT = `親愛的小郵差調查員：
 
@@ -352,12 +507,10 @@ const CHAPTERS = {
 完成所有步驟後，你就能找出這段密語！`,
     answer: "紅停綠行",
     acceptedAnswers: ["紅停綠行", "號誌"],
-    wrongHint: "錯了喔，再確認一次繞越障礙物會看到的文字有沒有對，拼圖拼湊的方式和組字上是不是有跟著謎題卡的步驟和提示呢？",
-    hints: [
-      "在信件上有塗上綠色螢光痕跡的字，就是解題關鍵喔！",
-      "繞越障礙物要往後看來車，車上寫了什麼字呢？",
-      "郵差老張似乎想要把安全的步行空間蓋出來，要蓋出好的步行空間，就應該『去除障礙物』的不合格的人行空間，只留下合格的。",
-      "合格的人行道留下來，疊在謎題卡上，似乎能組成一段文字呢？"
+    retryHints: [
+      "先找出信件上綠色螢光標記的關鍵字。",
+      "繞越障礙物前要回頭看來車，注意車上的文字。",
+      "留下合格的人行空間，再把它們疊到謎題卡上組字。"
     ],
     concept: DEMO_KNOWLEDGE_POINTS[1],
     nextMsg: `恭喜答對了！可以打開下一關謎題包了！這關的答案就是「紅停綠行」，而紅停綠行能聯想到的就是路口最常見的「號誌」！
@@ -377,11 +530,10 @@ const CHAPTERS = {
 最後，依照順序把數字串起來，組成 8 位數答案！`,
     answer: "20190925",
     acceptedAnswers: ["20190925", "二零一九零九二五"],
-    wrongHint: "STEP2中的每個數字空格，只能放一個個位數字喔！",
-    hints: [
-      "停的提示：卡片教了，有遮蔽的地方會讓你被擋住，導致車子可能疏忽你，比較危險喔！",
-      "看的提示：仔細觀察紅綠燈讓哪些車子可以走，哪些會是停的，並且從卡片教的去推想郵差前進的方向需要注意的哪些車輛行進路線！",
-      "想的提示：請從小綠人的『動作』去推測卡片的順序，不是從數字喔！"
+    retryHints: [
+      "先確認每個數字空格都只放一個個位數。",
+      "「停」要注意遮蔽物；「看」要判斷哪些方向可能有來車。",
+      "「想」請依小綠人的動作順序排列，再把數字串起來。"
     ],
     concept: DEMO_KNOWLEDGE_POINTS[2],
     nextMsg: `恭喜答對了！答案就是「20190925」，可以打開下一關了！
@@ -401,11 +553,10 @@ const CHAPTERS = {
 依照卡片提示完成連線與操作，最後找出一組英文單字作為答案！`,
     answer: "crosswalk",
     acceptedAnswers: ["crosswalk"],
-    wrongHint: "再確認一次有沒有拼錯喔，而且整個單字中間沒有空格喔！",
-    hints: [
-      "連連看連出來的東西有『順序』喔！順序就是謎題卡上每個道路設施的數字順序，排好順序後再試著唸唸看吧！",
-      "連連看得出的『訊息』好像要我們把整張謎題紙做些改變呢，到底怎麼能讓謎題紙上的斑馬線看起來變短呢？",
-      "斑馬線變短了，單字好像也跟斑馬線有關呢！"
+    retryHints: [
+      "先確認英文單字拼寫正確，而且中間不要留空格。",
+      "依道路設施的數字順序排列連線結果，再讀一次提示。",
+      "想想怎麼讓謎題紙上的斑馬線變短，答案就和斑馬線有關。"
     ],
     concept: DEMO_KNOWLEDGE_POINTS[3],
     nextMsg: `恭喜答對了！答案就是 CROSSWALK！也就是行人穿越道、斑馬線的英文單字！把人行道生出來，人們就不用走在危險的車道上，也能讓斑馬線變短，讓行人在斑馬線上走的時間變短，減少被車撞到的風險！
@@ -498,6 +649,18 @@ const NOTEBOOK_LEVEL_NOTES = {
   }
 };
 
+const PLAYER_AVATARS = [
+  { id: "scout-01", seed: "RoadScout01", label: "小偵探 01" },
+  { id: "scout-02", seed: "RoadScout02", label: "小偵探 02" },
+  { id: "scout-03", seed: "RoadScout03", label: "小偵探 03" },
+  { id: "scout-04", seed: "RoadScout04", label: "小偵探 04" },
+  { id: "scout-05", seed: "RoadScout05", label: "小偵探 05" },
+  { id: "scout-06", seed: "RoadScout06", label: "小偵探 06" }
+];
+
+const getAvatarUrl = (seed, format = "svg") =>
+  `https://api.dicebear.com/11.x/notionists-neutral/${format}?seed=${encodeURIComponent(seed || "RoadScout01")}&backgroundColor=f2d47b,d7e5de,e8dcc7,cfe0d7&radius=50`;
+
 function UiIcon({ name, size = 20, strokeWidth = 1.8 }) {
   const common = {
     width: size,
@@ -513,7 +676,10 @@ function UiIcon({ name, size = 20, strokeWidth = 1.8 }) {
   };
 
   const paths = {
-    notebook: <><path d="M6 4.5h11.5A2.5 2.5 0 0 1 20 7v13H8a3 3 0 0 1-3-3V6.5A2 2 0 0 1 7 4.5Z"/><path d="M8 4.5v15.5M10.5 9h6M10.5 12.5h6"/><path d="M5 8H3.8M5 12H3.8M5 16H3.8"/></>,
+    notebook: <><path d="M5.5 4.5h11A2.5 2.5 0 0 1 19 7v12.5H8.2A3.2 3.2 0 0 1 5 16.3V6.5a2 2 0 0 1 .5-2Z"/><path d="M8.2 4.5v15M11 8.5h5M11 12h4"/><path d="M5 8H3.7M5 12H3.7M5 16H3.7"/></>,
+    recordBook: <><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12H8.4A3.4 3.4 0 0 1 5 15.6Z"/><path d="M8.4 4.5V19"/><path d="m11.2 11.4 1.6 1.7 3.2-3.5"/><path d="M11 7.5h5"/></>,
+    profile: <><circle cx="12" cy="8" r="3.2"/><path d="M5.8 19a6.2 6.2 0 0 1 12.4 0"/></>,
+    medal: <><circle cx="12" cy="10" r="5"/><path d="m9 14.2-1.3 6 4.3-2.3 4.3 2.3-1.3-6"/><path d="m10.2 10 1.2 1.2 2.5-2.5"/></>,
     close: <><path d="m6 6 12 12M18 6 6 18"/></>,
     clock: <><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2"/><path d="M9 2.8h6"/></>,
     users: <><circle cx="9" cy="8" r="3"/><path d="M3.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.2 4.3"/></>,
@@ -565,6 +731,7 @@ function App() {
 
   const [isWrong, setIsWrong] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const answerInputRef = useRef(null);
   const [wrongChapters, setWrongChapters] = useState({});
   const [attemptCounts, setAttemptCounts] = useState({});
 
@@ -590,9 +757,12 @@ function App() {
   const [showDiaryDrawer, setShowDiaryDrawer] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [showProfileSetup, setShowProfileSetup] = useState(false);
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
 
   const [userName, setUserName] = useState(() => localStorage.getItem("trafficPuzzleUserName") || "");
+  const [profileNameInput, setProfileNameInput] = useState("");
+  const [playerAvatarSeed, setPlayerAvatarSeed] = useState(() => localStorage.getItem("trafficPuzzleAvatarSeed") || PLAYER_AVATARS[0].seed);
   const [userCode, setUserCode] = useState(() => localStorage.getItem("trafficPuzzleUserCode") || "");
   const [loginCodeInput, setLoginCodeInput] = useState("");
   const [authError, setAuthError] = useState("");
@@ -677,6 +847,34 @@ function App() {
     setUserCode(code);
   };
 
+  const savePlayerProfile = (name, avatarSeed) => {
+    const safeName = String(name || "").trim().slice(0, 12);
+    const safeAvatarSeed = avatarSeed || PLAYER_AVATARS[0].seed;
+    localStorage.setItem("trafficPuzzleUserName", safeName);
+    localStorage.setItem("trafficPuzzleAvatarSeed", safeAvatarSeed);
+    setUserName(safeName);
+    setPlayerAvatarSeed(safeAvatarSeed);
+  };
+
+  const handleConfirmProfile = () => {
+    const safeName = profileNameInput.trim().slice(0, 12);
+    if (!safeName) {
+      setAuthError("請先輸入你的名字或暱稱");
+      return;
+    }
+    savePlayerProfile(safeName, playerAvatarSeed);
+
+    if (userCode === DEV_ACCESS_CODE) {
+      localStorage.setItem(DEV_PROFILE_NAME_KEY, safeName);
+      localStorage.setItem(DEV_PROFILE_AVATAR_KEY, playerAvatarSeed);
+    }
+
+    setAuthError("");
+    setShowProfileSetup(false);
+    setShowPrelude(true);
+    setShowLevelSelect(false);
+  };
+
   const createGameSessionId = () => {
     return typeof crypto !== "undefined" && crypto.randomUUID
       ? crypto.randomUUID()
@@ -739,6 +937,7 @@ function App() {
     setTotalElapsedTime(0);
 
     setHasStartedGame(false);
+    setShowProfileSetup(false);
     setShowPrelude(false);
     setShowFinalCompletion(false);
     setPreludePhotos({});
@@ -770,6 +969,37 @@ function App() {
     saveUserSession(matchedUser.userName, matchedUser.userCode);
     setAuthError("");
 
+    // 開發測試碼：永遠允許重新開始，不套用「完成後鎖關」機制。
+    // 名字與頭像使用獨立 localStorage 保存，避免被一般玩家資料覆蓋。
+    if (trimmedCode === DEV_ACCESS_CODE) {
+      const newSessionId = createGameSessionId();
+      resetRunForNewLogin(newSessionId);
+
+      const savedDevName = localStorage.getItem(DEV_PROFILE_NAME_KEY) || "";
+      const savedDevAvatar =
+        localStorage.getItem(DEV_PROFILE_AVATAR_KEY) || PLAYER_AVATARS[0].seed;
+
+      setPlayerAvatarSeed(savedDevAvatar);
+
+      if (savedDevName) {
+        savePlayerProfile(savedDevName, savedDevAvatar);
+        setProfileNameInput(savedDevName);
+        setShowProfileSetup(false);
+        setShowPrelude(true);
+        setShowLevelSelect(false);
+      } else {
+        setProfileNameInput("");
+        setShowProfileSetup(true);
+        setShowPrelude(false);
+        setShowLevelSelect(false);
+      }
+
+      setAuthError("");
+      setShowLoginModal(false);
+      setIsEnvelopeOpening(false);
+      return;
+    }
+
     try {
       // 所有活動碼（包含測試碼）都要先查 Firestore。
       // 否則已完成的測試碼會被當成新玩家，再次建立 session。
@@ -787,6 +1017,10 @@ function App() {
         setGameSessionId(gameData.completedSessionId);
         setIsCompletedViewer(true);
         setRecords(gameData.records);
+        const completedProfileRecord = gameData.records.find((item) => item.player_name || item.userName) || gameData.records[0];
+        const restoredName = completedProfileRecord?.player_name || completedProfileRecord?.userName || matchedUser.userName;
+        const restoredAvatar = completedProfileRecord?.avatar_seed || localStorage.getItem("trafficPuzzleAvatarSeed") || PLAYER_AVATARS[0].seed;
+        savePlayerProfile(restoredName, restoredAvatar);
         setUnlockedLevel(1);
         localStorage.setItem(STORAGE_KEY, "1");
         setHasStartedGame(false);
@@ -802,7 +1036,10 @@ function App() {
         const newSessionId = createGameSessionId();
         resetRunForNewLogin(newSessionId);
         saveUserSession(matchedUser.userName, matchedUser.userCode);
-        setShowPrelude(true);
+        setProfileNameInput("");
+        setPlayerAvatarSeed(localStorage.getItem("trafficPuzzleAvatarSeed") || PLAYER_AVATARS[0].seed);
+        setShowProfileSetup(true);
+        setShowPrelude(false);
         setShowLevelSelect(false);
       }
     } catch (error) {
@@ -811,7 +1048,10 @@ function App() {
       const newSessionId = createGameSessionId();
       resetRunForNewLogin(newSessionId);
       saveUserSession(matchedUser.userName, matchedUser.userCode);
-      setShowPrelude(true);
+      setProfileNameInput("");
+      setPlayerAvatarSeed(localStorage.getItem("trafficPuzzleAvatarSeed") || PLAYER_AVATARS[0].seed);
+      setShowProfileSetup(true);
+      setShowPrelude(false);
       setShowLevelSelect(false);
     }
 
@@ -1300,6 +1540,9 @@ function App() {
           id: `local-${Date.now()}`,
           userCode,
           userName,
+          player_name: userName,
+          avatar_seed: playerAvatarSeed,
+          avatar_url: getAvatarUrl(playerAvatarSeed),
           session_id: gameSessionId,
           game_completed: isFinalLevel,
           completed: isFinalLevel,
@@ -1341,6 +1584,9 @@ function App() {
           await addDoc(collection(db, "learning_results"), {
           userCode,
           userName,
+          player_name: userName,
+          avatar_seed: playerAvatarSeed,
+          avatar_url: getAvatarUrl(playerAvatarSeed),
           session_id: gameSessionId,
           game_completed: isFinalLevel,
           completed: isFinalLevel,
@@ -1520,6 +1766,7 @@ function App() {
 
   const loadCanvasImage = (src) => new Promise((resolve, reject) => {
     const img = new Image();
+    img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = src;
@@ -1550,19 +1797,19 @@ function App() {
     ctx.font = "700 24px 'Noto Sans TC', sans-serif";
     ctx.fillText("STREET OBSERVATION", 138, 160);
     ctx.fillStyle = "#173f36";
-    ctx.font = "900 58px 'Noto Sans TC', sans-serif";
-    ctx.fillText("今天的街道觀察", 138, 232);
+    ctx.font = "900 52px 'Noto Sans TC', sans-serif";
+    ctx.fillText("今天的街道觀察", 138, 226);
     ctx.fillStyle = "#52655d";
-    ctx.font = "25px 'Noto Sans TC', sans-serif";
-    ctx.fillText(`${userName || userCode || "玩家"}｜${new Date().toLocaleDateString("zh-TW")}`, 138, 278);
-    ctx.font = "23px 'Noto Sans TC', sans-serif";
+    ctx.font = "22px 'Noto Sans TC', sans-serif";
+    ctx.fillText(`${userName || userCode || "玩家"}｜${new Date().toLocaleDateString("zh-TW")}`, 138, 268);
+    ctx.font = "20px 'Noto Sans TC', sans-serif";
     drawWrappedText(
       ctx,
       "回顧任務開始前觀察到的街道元素。觀察道路時，記得站在安全位置並留意周圍來車。",
       138,
-      326,
+      312,
       800,
-      34,
+      30,
       2
     );
 
@@ -1579,10 +1826,10 @@ function App() {
       catch { return { ...item, img: null }; }
     }));
 
-    let y = 410;
+    let y = 382;
     for (const item of loaded) {
       ctx.fillStyle = "#f6f0e2";
-      drawRoundedRect(ctx, 132, y, 816, 322, 24);
+      drawRoundedRect(ctx, 132, y, 816, 326, 24);
 
       ctx.fillStyle = item.checked ? "#173f36" : "#9aa39f";
       ctx.beginPath();
@@ -1595,34 +1842,36 @@ function App() {
       ctx.textAlign = "left";
 
       ctx.fillStyle = "#173f36";
-      ctx.font = "900 28px 'Noto Sans TC', sans-serif";
-      drawWrappedText(ctx, item.title, 202, y + 56, 700, 36, 2);
+      ctx.font = "900 25px 'Noto Sans TC', sans-serif";
+      drawWrappedText(ctx, item.title, 202, y + 54, 700, 32, 2);
 
       const px = 166;
-      const py = y + 98;
+      const py = y + 88;
       const boxW = 748;
-      const boxH = 184;
+      const boxH = 210;
       ctx.fillStyle = "#e9e2d2";
       drawRoundedRect(ctx, px, py, boxW, boxH, 18);
       if (item.img) {
-        const ratio = Math.max(boxW / item.img.width, boxH / item.img.height);
+        // 完整保留照片比例：不裁切、不拉伸。
+        // 使用 contain 邏輯，必要時讓照片框左右或上下自然留白。
+        const innerPadding = 10;
+        const availableW = boxW - innerPadding * 2;
+        const availableH = boxH - innerPadding * 2;
+        const ratio = Math.min(availableW / item.img.width, availableH / item.img.height);
         const dw = item.img.width * ratio;
         const dh = item.img.height * ratio;
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(px, py, boxW, boxH);
-        ctx.clip();
-        ctx.drawImage(item.img, px + (boxW - dw) / 2, py + (boxH - dh) / 2, dw, dh);
-        ctx.restore();
+        const dx = px + (boxW - dw) / 2;
+        const dy = py + (boxH - dh) / 2;
+        ctx.drawImage(item.img, dx, dy, dw, dh);
       } else {
         ctx.fillStyle = "#7a817c";
         ctx.font = "23px 'Noto Sans TC', sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("本項目未加入照片", px + boxW / 2, py + 102);
+        ctx.fillText("本項目未加入照片", px + boxW / 2, py + 114);
         ctx.textAlign = "left";
       }
 
-      y += 346;
+      y += 340;
     }
 
     ctx.fillStyle = "#d7a246";
@@ -1692,14 +1941,38 @@ function App() {
     ctx.fillStyle = "#fffaf0";
     drawRoundedRect(ctx, 96, 92, 888, 1356, 30);
 
+    let avatarCanvasImage = null;
+    try {
+      avatarCanvasImage = await loadCanvasImage(getAvatarUrl(playerAvatarSeed, "png"));
+    } catch (avatarError) {
+      console.warn("玩家頭像載入失敗，成果圖將略過頭像：", avatarError);
+    }
+
+    if (avatarCanvasImage) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(844, 190, 66, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(avatarCanvasImage, 778, 124, 132, 132);
+      ctx.restore();
+      ctx.strokeStyle = "#d7a246";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(844, 190, 68, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
     ctx.fillStyle = "#173f36";
     ctx.font = "700 25px 'Noto Sans TC', sans-serif";
     ctx.fillText("ROAD SAFETY CHALLENGE", 138, 160);
     ctx.font = "900 56px 'Noto Sans TC', sans-serif";
     ctx.fillText("闖關學習紀錄", 138, 230);
+    ctx.fillStyle = "#173f36";
+    ctx.font = "800 28px 'Noto Sans TC', sans-serif";
+    ctx.fillText(userName || "玩家", 138, 274);
     ctx.fillStyle = "#52655d";
-    ctx.font = "24px 'Noto Sans TC', sans-serif";
-    ctx.fillText(`${userName || userCode || "玩家"} 的交通安全學習成果`, 138, 276);
+    ctx.font = "21px 'Noto Sans TC', sans-serif";
+    ctx.fillText(`活動碼 ${userCode || "--"} · 交通安全學習成果`, 138, 308);
 
     const stats = [
       ["完賽名次", finalRank ? `第 ${finalRank} 名` : "--"],
@@ -1709,24 +1982,24 @@ function App() {
     let statX = 138;
     stats.forEach(([label, value], index) => {
       ctx.fillStyle = index === 1 ? "#d7a246" : "#173f36";
-      drawRoundedRect(ctx, statX, 314, 248, 116, 22);
+      drawRoundedRect(ctx, statX, 344, 248, 116, 22);
       ctx.fillStyle = index === 1 ? "#173f36" : "#f7e7bd";
       ctx.font = "700 20px 'Noto Sans TC', sans-serif";
-      ctx.fillText(label, statX + 24, 354);
+      ctx.fillText(label, statX + 24, 384);
       ctx.font = "900 35px 'Noto Sans TC', sans-serif";
-      ctx.fillText(value, statX + 24, 404);
+      ctx.fillText(value, statX + 24, 434);
       statX += 272;
     });
 
     ctx.fillStyle = "#52655d";
     ctx.font = "21px 'Noto Sans TC', sans-serif";
-    ctx.fillText(`完成當下在線：${onlineCountAtCompletion} 人｜完賽玩家：${finalRankTotal} 人`, 138, 470);
+    ctx.fillText(`完成當下在線：${onlineCountAtCompletion} 人｜完賽玩家：${finalRankTotal} 人`, 138, 500);
 
     ctx.fillStyle = "#173f36";
     ctx.font = "900 32px 'Noto Sans TC', sans-serif";
-    ctx.fillText("三關闖關紀錄", 138, 528);
+    ctx.fillText("三關闖關紀錄", 138, 558);
 
-    let y = 556;
+    let y = 586;
     levelRows.forEach((item) => {
       ctx.fillStyle = "#f6f0e2";
       drawRoundedRect(ctx, 138, y, 804, 112, 18);
@@ -1747,9 +2020,9 @@ function App() {
 
     ctx.fillStyle = "#173f36";
     ctx.font = "900 32px 'Noto Sans TC', sans-serif";
-    ctx.fillText("交通安全重點", 138, 980);
+    ctx.fillText("交通安全重點", 138, 1010);
 
-    y = 1020;
+    y = 1050;
     levelRows.forEach((item) => {
       ctx.fillStyle = "#173f36";
       ctx.beginPath();
@@ -2052,6 +2325,7 @@ function App() {
               {page.chapters.map((chapter) => (
                 <button
                   key={chapter.id}
+                  className="field-book-toc-item"
                   onClick={() => jumpToNotebookPage(chapter.bookPage)}
                   style={{
                     width: "100%",
@@ -2069,7 +2343,7 @@ function App() {
                     cursor: "pointer"
                   }}
                 >
-                  <span style={{ fontSize: "24px", letterSpacing: "0.08em" }}>{chapter.code}</span>
+                  <span className="field-book-toc-code">{chapter.code}</span>
                   <span className="field-book-toc-title">{chapter.title}</span>
                 </button>
               ))}
@@ -2200,8 +2474,8 @@ function App() {
 
 
   return (
-    <div className={`main-container unified-city-mode ${!hasStartedGame && !showLevelSelect && !showPrelude ? "home-mode" : ""} ${!hasStartedGame && showLevelSelect ? "level-select-mode" : ""} ${showPrelude ? "prelude-mode" : ""}`}>
-      {!hasStartedGame && !showLevelSelect && !showPrelude ? (
+    <div className={`main-container unified-city-mode ${!hasStartedGame && !showLevelSelect && !showPrelude && !showProfileSetup ? "home-mode" : ""} ${!hasStartedGame && showLevelSelect ? "level-select-mode" : ""} ${showPrelude ? "prelude-mode" : ""} ${showProfileSetup ? "profile-setup-mode" : ""}`}>
+      {!hasStartedGame && !showLevelSelect && !showPrelude && !showProfileSetup ? (
         <>
           <div className={`home-hero ${isEnvelopeOpening ? "home-hero-opening" : ""}`}>
             <button
@@ -2210,7 +2484,7 @@ function App() {
               aria-label="開啟日記側邊欄"
               title="日記"
             >
-              <UiIcon name="notebook" size={23} strokeWidth={1.7} />
+              <UiIcon name="recordBook" size={23} strokeWidth={1.65} />
             </button>
 
             <section className="hero-copy">
@@ -2294,11 +2568,14 @@ function App() {
                 </div>
 
                 <div className="diary-drawer-content">
-                  <div className="record-card">
-                    <div className="record-title">目前玩家</div>
-                    <div className="record-text">
-                      名稱：{userName}{"\n"}
-                      登入碼：{userCode}
+                  <div className="record-card record-player-card">
+                    <img className="record-player-avatar" src={getAvatarUrl(playerAvatarSeed)} alt="玩家頭像" />
+                    <div>
+                      <div className="record-title">目前玩家</div>
+                      <div className="record-text">
+                        名稱：{userName || "尚未設定"}{"\n"}
+                        登入碼：{userCode}
+                      </div>
                     </div>
                   </div>
 
@@ -2333,6 +2610,59 @@ function App() {
             </>
           )}
         </>
+      ) : showProfileSetup ? (
+        <div className="player-profile-screen">
+          <section className="player-profile-panel">
+            <div className="player-profile-kicker">PLAYER PROFILE</div>
+            <h1 className="player-profile-title">建立你的調查員檔案</h1>
+            <p className="player-profile-desc">選一個喜歡的頭像，再輸入你想出現在闖關成果上的名字。</p>
+
+            <div className="player-avatar-grid" role="radiogroup" aria-label="選擇玩家頭像">
+              {PLAYER_AVATARS.map((avatar) => {
+                const selected = playerAvatarSeed === avatar.seed;
+                return (
+                  <button
+                    type="button"
+                    key={avatar.id}
+                    className={`player-avatar-option ${selected ? "selected" : ""}`}
+                    onClick={() => setPlayerAvatarSeed(avatar.seed)}
+                    aria-pressed={selected}
+                    title={avatar.label}
+                  >
+                    <img src={getAvatarUrl(avatar.seed)} alt={avatar.label} />
+                    {selected && <span className="player-avatar-check"><UiIcon name="check" size={16} strokeWidth={2.5} /></span>}
+                  </button>
+                );
+              })}
+            </div>
+
+            <label className="player-name-field">
+              <span>你的名字 / 暱稱</span>
+              <input
+                value={profileNameInput}
+                onChange={(event) => setProfileNameInput(event.target.value.slice(0, 12))}
+                maxLength={12}
+                placeholder="例如：小安、道路偵探阿明"
+                onKeyDown={(event) => { if (event.key === "Enter") handleConfirmProfile(); }}
+              />
+              <small>{profileNameInput.length}/12</small>
+            </label>
+
+            {authError && <div className="player-profile-error">{authError}</div>}
+
+            <div className="player-profile-preview">
+              <img src={getAvatarUrl(playerAvatarSeed)} alt="玩家頭像預覽" />
+              <div>
+                <span>你的調查員名牌</span>
+                <strong>{profileNameInput.trim() || "等待命名…"}</strong>
+              </div>
+            </div>
+
+            <button className="glow-btn player-profile-start" onClick={handleConfirmProfile}>
+              建立檔案並開始觀察
+            </button>
+          </section>
+        </div>
       ) : showPrelude ? (
         <div className="prelude-screen">
           <section className="prelude-panel">
@@ -2568,39 +2898,28 @@ function App() {
 
 
           {isWrong ? (
-            <div className="error-area">
-              <p className="error-text">答案還不太對喔！</p>
-              <p className="hint-text" style={{ whiteSpace: "pre-line" }}>
-                {CHAPTERS[currentChapter].wrongHint}
+            <div className="error-area single-hint-card">
+              <div className="single-hint-icon" aria-hidden="true">!</div>
+              <p className="error-text">再試一次</p>
+              <p className="hint-text">
+                {(() => {
+                  const hints = CHAPTERS[currentChapter].retryHints || [];
+                  const attempt = Math.max(1, Number(attemptCounts[currentChapter] || 1));
+                  const index = Math.min(attempt - 1, Math.max(0, hints.length - 1));
+                  return hints[index] || "再檢查一次線索與答案。";
+                })()}
               </p>
-              {!showHint ? (
-                <button className="help-btn" onClick={() => setShowHint(true)}>
-                  查看提示
-                </button>
-              ) : (
-                <>
-                  <div
-                    className="hint-text"
-                    style={{ textAlign: "left", whiteSpace: "normal" }}
-                  >
-                    {(CHAPTERS[currentChapter].hints || []).map((hint, index) => (
-                      <p key={index} style={{ margin: index === 0 ? "0" : "12px 0 0" }}>
-                        {index + 1}. {hint}
-                      </p>
-                    ))}
-                  </div>
-                  <button
-                    className="glow-btn"
-                    onClick={() => {
-                      setIsWrong(false);
-                      setShowHint(false);
-                      setUserInput("");
-                    }}
-                  >
-                    重新輸入
-                  </button>
-                </>
-              )}
+              <button
+                className="glow-btn retry-answer-btn"
+                onClick={() => {
+                  setIsWrong(false);
+                  setShowHint(false);
+                  setUserInput("");
+                  window.setTimeout(() => answerInputRef.current?.focus(), 0);
+                }}
+              >
+                重新輸入
+              </button>
             </div>
           ) : (
             <>
@@ -2663,6 +2982,7 @@ function App() {
                         <>
                           <input
                             type="text"
+                            ref={answerInputRef}
                             value={userInput}
                             onChange={(e) => setUserInput(e.target.value)}
                             placeholder="在此輸入解答..."
@@ -2852,10 +3172,10 @@ function App() {
       )}
 
 
-      {showFinalCompletion && (
-        <div className="final-completion-screen">
+      {showFinalCompletion && typeof document !== "undefined" && createPortal(
+        <div className="final-completion-screen" role="dialog" aria-modal="true" aria-label="第四關最後任務">
           <section className="final-completion-card">
-            <div className="final-completion-kicker">FINAL MISSION · 第四關</div>
+            <div className="final-completion-kicker">FINAL MISSION · 04</div>
             <div className="final-completion-mark"><UiIcon name="check" size={34} strokeWidth={1.8} /></div>
             <div className="final-completion-step">第四關｜最後任務</div>
             <h1>CROSSWALK</h1>
@@ -2868,7 +3188,8 @@ function App() {
               我想查看闖關總結
             </button>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
 
       {showNotebook && (
